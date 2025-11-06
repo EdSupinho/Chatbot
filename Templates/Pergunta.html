@@ -1,0 +1,24 @@
+<h6 class="text-primary">{{ pergunta.pergunta }}</h6>
+<p class="text-muted">
+    <i class="fas fa-calendar"></i> {{ pergunta.criado_em.strftime('%d/%m/%Y %H:%M') }}<br>
+    <i class="fas fa-info-circle"></i> Tentativas: {{ pergunta.tentativas_resposta }}
+</p>
+
+{% if pergunta.contexto %}
+<div class="bg-light p-2 rounded">
+    <small class="text-muted">
+        <strong>Contexto:</strong> {{ pergunta.contexto }}
+    </small>
+</div>
+{% endif %}
+
+{% if pergunta.resposta_admin %}
+<hr>
+<h6 class="text-success">Resposta do Admin</h6>
+<p>{{ pergunta.resposta_admin }}</p>
+{% endif %}
+
+<p><strong>Status:</strong> {{ pergunta.status }}</p>
+{% if pergunta.respondida_em %}
+<p><strong>Respondida em:</strong> {{ pergunta.respondida_em.strftime('%d/%m/%Y %H:%M') }}</p>
+{% endif %}

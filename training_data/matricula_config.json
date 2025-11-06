@@ -1,0 +1,26 @@
+{
+  "matricula_priority": {
+    "keywords": [
+      "matrícula",
+      "matricula",
+      "inscrição",
+      "inscricao",
+      "como",
+      "fazer"
+    ],
+    "boost_score": 20,
+    "min_score": 80
+  },
+  "matricula_patterns": [
+    "\\b(como|como fazer|processo de)\\s+(matrícula|matricula|inscrição|inscricao)\\b",
+    "\\b(matrícula|matricula|inscrição|inscricao)\\s+(na|da)\\s+ucm\\b",
+    "\\b(documentos|requisitos|prazos)\\s+(para|de)\\s+(matrícula|matricula)\\b",
+    "\\b(período|periodo|prazo)\\s+(de|para)\\s+(matrícula|matricula)\\b"
+  ],
+  "matricula_context": {
+    "academic_process": true,
+    "enrollment_related": true,
+    "documentation_required": true,
+    "deadline_sensitive": true
+  }
+}

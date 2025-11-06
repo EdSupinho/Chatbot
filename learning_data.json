@@ -1,0 +1,91 @@
+{
+  "learning_data": [
+    {
+      "user_query": "qual o contacto da secretaria",
+      "bot_response": "Para entrar em contacto com a secretaria da Universidade Católica de Moçambique (UCM), pode usar os seguintes contactos:\n• Telefone: (+258) 23 324 809\n• Email: info@ucm.ac.mz\n\nRecomendo que especifique no seu contacto qual a secretaria que pretende contactar (por exemplo, secretaria da Faculdade de [Nome da Faculdade] ou secretaria académica) para que o seu pedido seja encaminhado de forma mais eficiente.\n\nSe precisar de mais informações sobre a UCM, como cursos, faculdades ou processos académicos, não hesite em perguntar!",
+      "user_feedback": "positive",
+      "feedback_details": "Resposta foi clara e útil",
+      "session_id": "d17wgn",
+      "timestamp": "2025-10-21T12:44:39.685747",
+      "faq_used": null,
+      "confidence_score": null,
+      "response_type": "faq"
+    },
+    {
+      "user_query": "qual o valor da propina na ucm",
+      "bot_response": "Agradeço o seu interesse em estudar na Universidade Católica de Moçambique (UCM).\n\nInformações sobre Propinas:\n• A UCM define os valores das propinas anualmente, podendo variar de acordo com o curso e a faculdade.\n• As propinas são pagas em prestações.\n• Existem diferentes modalidades de pagamento.\n\nPara obter informações precisas e atualizadas sobre os valores das propinas para o curso do seu interesse, recomendo que entre em contato diretamente com a UCM através dos seguintes canais:\n• Telefone: (+258) 23 324 809\n• Email: info@ucm.ac.mz\n• Website: [www.ucm.ac.mz](http://www.ucm.ac.mz)\n\nA equipe da UCM poderá fornecer informações detalhadas sobre os valores das propinas, formas de pagamento e possíveis bolsas de estudo ou descontos.\n\nPosso ajudá-lo(a) com mais alguma informação sobre a UCM?",
+      "user_feedback": "positive",
+      "feedback_details": "Resposta foi clara e útil",
+      "session_id": "ietwhc",
+      "timestamp": "2025-10-21T12:50:57.108001",
+      "faq_used": null,
+      "confidence_score": null,
+      "response_type": "faq"
+    },
+    {
+      "user_query": "Como acesso às Disciplinas na plataforma de estudante?",
+      "bot_response": "Olá! Entendo que está enfrentando problemas técnicos.\n\n🔧 Para problemas de login ou acesso ao sistema:\n• Verifique se suas credenciais estão corretas\n• Tente limpar o cache do navegador\n• Teste em um navegador diferente\n• Verifique sua conexão com a internet\n\n📞 Suporte Técnico da UCM:\n• Telefone: (+258) 23 324 809\n• Email: suporte@ucm.ac.mz\n• Horário: Segunda a Sexta, 8h às 17h\n\n🌐 Portal do Estudante:\n• URL: www.ucm.ac.mz/portal\n• Em caso de problemas persistentes, contacte o suporte técnico\n\nSe o problema persistir, recomendo contactar diretamente o suporte técnico da UCM para assistência especializada.\n\nPosso ajudá-lo com mais alguma informação sobre a UCM?",
+      "user_feedback": "negative",
+      "feedback_details": "Resposta não foi útil ou estava incorreta",
+      "session_id": "0s1577",
+      "timestamp": "2025-10-21T13:09:47.843107",
+      "faq_used": null,
+      "confidence_score": null,
+      "response_type": "faq"
+    },
+    {
+      "user_query": "quais os cursos disponiveis na ucm de saude",
+      "bot_response": "Olá! Na Universidade Católica de Moçambique (UCM), a Faculdade de Ciências da Saúde oferece os seguintes cursos:\n• Medicina\n• Enfermagem\n• Nutrição\n• Farmácia\n\nPara obter informações mais detalhadas sobre cada curso, como planos de estudo, requisitos de admissão e outras informações relevantes, recomendo que entre em contato diretamente com a UCM:\n\n📞 (+258) 23 324 809\n📧 info@ucm.ac.mz\n🌐 www.ucm.ac.mz\n\nPosso ajudar com mais alguma informação sobre a UCM?",
+      "user_feedback": "positive",
+      "feedback_details": "Resposta foi clara e útil",
+      "session_id": "vtlgz",
+      "timestamp": "2025-10-22T11:44:05.769661",
+      "faq_used": null,
+      "confidence_score": null,
+      "response_type": "faq"
+    },
+    {
+      "user_query": "perdi um exame, como faco a carta para recuperacao do teste",
+      "bot_response": "Para solicitar a recuperação de um exame na Universidade Católica de Moçambique (UCM), o/a senhor(a) deverá redigir uma carta dirigida à coordenação do seu curso ou à direção da sua faculdade, justificando o motivo da sua ausência no dia da prova.\n\nNa carta, é importante incluir:\n• Seu nome completo e número de estudante.\n• Nome da disciplina e do docente responsável.\n• Data em que o exame foi realizado (ou deveria ter sido realizado).\n• Justificativa clara e concisa para a sua ausência (ex: doença, emergência familiar, etc.). É fundamental anexar comprovativos que suportem a sua justificação (ex: atestado médico, declaração da entidade empregadora, etc.).\n• Pedido formal para a realização de uma prova de recuperação.\n\nApós redigir a carta e anexar os documentos comprobatórios, o/a senhor(a) deverá entregar o pedido na secretaria da sua faculdade ou seguir as orientações específicas fornecidas pela coordenação do seu curso.\n\nÉ importante estar ciente de que a aprovação do pedido de recuperação de exame está sujeita à análise da coordenação do curso e/ou direção da faculdade, que avaliarão a pertinência da justificativa apresentada.\n\nPara informações mais detalhadas sobre o processo de recuperação de exames e os regulamentos aplicáveis, recomendo contactar diretamente:\n\n📞 (+258) 23 324 809\n📧 info@ucm.ac.mz\n🌐 www.ucm.ac.mz\n\nPosso ajudar com mais alguma informação sobre a UCM?",
+      "user_feedback": "positive",
+      "feedback_details": "Resposta foi clara e útil",
+      "session_id": "omuwfo",
+      "timestamp": "2025-10-24T13:27:15.317227",
+      "faq_used": null,
+      "confidence_score": null,
+      "response_type": "faq"
+    },
+    {
+      "user_query": "se paga alguma taxa para realizacao da carta?",
+      "bot_response": "Olá! Para saber se há alguma taxa para a realização de cartas na Universidade Católica de Moçambique (UCM), recomendo que entre em contato diretamente com a instituição. Os procedimentos e taxas podem variar dependendo do tipo de carta e da finalidade.\n\nPara obter informações precisas e atualizadas sobre este assunto, por favor, contacte:\n• Telefone: (+258) 23 324 809\n• Email: info@ucm.ac.mz\n• Website: www.ucm.ac.mz\n\nPosso ajudar com mais alguma informação sobre a UCM?",
+      "user_feedback": "neutral",
+      "feedback_details": "Resposta foi adequada mas poderia ser melhor",
+      "session_id": "b6xh3v",
+      "timestamp": "2025-10-24T13:31:28.687922",
+      "faq_used": null,
+      "confidence_score": null,
+      "response_type": "faq"
+    },
+    {
+      "user_query": "quais os cursos na ucm de saude",
+      "bot_response": "Olá! Na Universidade Católica de Moçambique (UCM), a área de saúde é abrangida pela Faculdade de Ciências da Saúde.\n\nDentro desta faculdade, oferecemos os seguintes cursos:\n• Medicina\n• Enfermagem\n• Nutrição\n\nPara obter informações mais detalhadas sobre cada curso, como planos de estudo, requisitos de admissão e outras informações relevantes, recomendo que entre em contato diretamente com a UCM:\n\n📞 (+258) 23 324 809\n📧 info@ucm.ac.mz\n🌐 www.ucm.ac.mz\n\nPosso ajudar com mais alguma informação sobre a UCM?",
+      "user_feedback": "positive",
+      "feedback_details": "Resposta foi clara e útil",
+      "session_id": "466gzv",
+      "timestamp": "2025-10-24T15:45:34.054111",
+      "faq_used": null,
+      "confidence_score": null,
+      "response_type": "faq"
+    }
+  ],
+  "error_patterns": [],
+  "improvement_suggestions": [],
+  "performance_metrics": {
+    "total_interactions": 7,
+    "positive_feedback": 5,
+    "negative_feedback": 1,
+    "neutral_feedback": 1,
+    "accuracy_rate": 71.42857142857143,
+    "improvement_rate": 0.0
+  }
+}

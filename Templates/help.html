@@ -1,0 +1,495 @@
+{% extends 'base.html' %}
+{% block title %}Ajuda - Assistente UCM{% endblock %}
+
+{% block head_extra %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  
+  :root {
+    --primary: #667eea;
+    --secondary: #764ba2;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --dark: #1f2937;
+    --light: #f8fafc;
+    --white: #ffffff;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 30%, #0ea5e9 70%, #06b6d4 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #1e293b;
+    position: relative;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    z-index: 1;
+  }
+  
+  body > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .help-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+    border-radius: 24px;
+    box-shadow: 0 16px 48px rgba(37, 99, 235, 0.3), 0 8px 24px rgba(14, 165, 233, 0.2);
+    overflow: hidden;
+    animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    color: #1e293b;
+    position: relative;
+  }
+  
+  .help-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+    z-index: 1;
+  }
+  
+  .help-container > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(60px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .help-header {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+    color: white;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    border-bottom: 4px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+  }
+
+  .help-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+  }
+
+  .help-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .help-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  .help-content {
+    padding: 40px;
+  }
+
+  .section {
+    margin-bottom: 40px;
+  }
+
+  .section h2 {
+    color: #2563eb;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+  }
+
+  .section h3 {
+    color: #1e293b;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    margin-top: 24px;
+  }
+
+  .section p {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .section ul, .section ol {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+
+  .section li {
+    margin-bottom: 8px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin: 24px 0;
+  }
+
+  .feature-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+    border: 2px solid rgba(37, 99, 235, 0.3);
+    border-radius: 20px;
+    padding: 24px;
+    transition: var(--transition-normal);
+    box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  .feature-card:hover {
+    border-color: rgba(37, 99, 235, 0.6);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(37, 99, 235, 0.3);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+  }
+
+  .feature-card h4 {
+    color: #2563eb;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .example-box {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(59, 130, 246, 0.05));
+    border-left: 4px solid #2563eb;
+    padding: 16px;
+    border-radius: 12px;
+    margin: 16px 0;
+    border: 2px solid rgba(37, 99, 235, 0.2);
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1);
+  }
+
+  .example-box p {
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .example-box code {
+    background: rgba(37, 99, 235, 0.1);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 0.9rem;
+    color: #2563eb;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+  }
+
+  .contact-info {
+    background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+    color: white;
+    padding: 32px;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 40px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 12px 40px rgba(37, 99, 235, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .contact-info h3 {
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .contact-item i {
+    font-size: 2rem;
+    opacity: 0.8;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    text-decoration: none;
+    border-radius: 16px;
+    font-weight: 600;
+    transition: var(--transition-normal);
+    margin-bottom: 24px;
+    border: 2px solid rgba(37, 99, 235, 0.3);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  }
+
+  .back-btn:hover {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.5);
+    color: white;
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      padding: 10px;
+    }
+    
+    .help-header {
+      padding: 24px;
+    }
+    
+    .help-header h1 {
+      font-size: 2rem;
+    }
+    
+    .help-content {
+      padding: 24px;
+    }
+    
+    .feature-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="help-container">
+  <div class="help-header">
+    <h1>🆘 Central de Ajuda</h1>
+    <p>Guia completo para usar o Assistente Virtual da UCM</p>
+  </div>
+
+  <div class="help-content">
+    <a href="/" class="back-btn">
+      <i class="fas fa-arrow-left"></i>
+      Voltar ao Chat
+    </a>
+
+    <div class="section">
+      <h2><i class="fas fa-robot"></i> Sobre o Assistente</h2>
+      <p>O Assistente Virtual da UCM é um sistema inteligente desenvolvido com tecnologia de Machine Learning para responder suas perguntas sobre a universidade de forma rápida e precisa.</p>
+      
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4><i class="fas fa-brain"></i> Inteligência Artificial</h4>
+          <p>Utiliza algoritmos avançados de processamento de linguagem natural para entender suas perguntas e fornecer respostas precisas.</p>
+        </div>
+        
+        <div class="feature-card">
+          <h4><i class="fas fa-graduation-cap"></i> Especializado na UCM</h4>
+          <p>Treinado especificamente com informações da Universidade Católica de Moçambique para responder questões acadêmicas.</p>
+        </div>
+        
+        <div class="feature-card">
+          <h4><i class="fas fa-sync-alt"></i> Aprendizado Contínuo</h4>
+          <p>O sistema aprende com cada interação, melhorando suas respostas ao longo do tempo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><i class="fas fa-question-circle"></i> Como Fazer Perguntas</h2>
+      
+      <h3>📝 Dicas para Melhores Respostas</h3>
+      <ul>
+        <li><strong>Seja específico:</strong> "Como vejo minhas notas de Matemática?" em vez de "notas"</li>
+        <li><strong>Use palavras-chave:</strong> "login", "disciplinas", "horários", "propinas"</li>
+        <li><strong>Mencione o contexto:</strong> "Como me matricular no curso de Direito?"</li>
+        <li><strong>Seja claro e objetivo:</strong> Evite perguntas muito longas ou confusas</li>
+      </ul>
+
+      <h3>🎯 Exemplos de Perguntas Eficazes</h3>
+      <div class="example-box">
+        <p><strong>Disciplinas:</strong></p>
+        <p>• "Como acesso às disciplinas no portal?"</p>
+        <p>• "Quais disciplinas tenho este semestre?"</p>
+        <p>• "Como vejo o cronograma de aulas?"</p>
+      </div>
+
+      <div class="example-box">
+        <p><strong>Notas e Avaliações:</strong></p>
+        <p>• "Como vejo minhas notas?"</p>
+        <p>• "Quando saem as notas de Matemática?"</p>
+        <p>• "Como consultar resultados de exames?"</p>
+      </div>
+
+      <div class="example-box">
+        <p><strong>Problemas Técnicos:</strong></p>
+        <p>• "Não consigo fazer login no portal"</p>
+        <p>• "Esqueci minha senha"</p>
+        <p>• "O portal está fora do ar"</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><i class="fas fa-magic"></i> Recursos Especiais</h2>
+      
+      <h3>🔍 Sugestões Inteligentes</h3>
+      <p>Quando você faz uma pergunta, o assistente pode sugerir perguntas relacionadas que podem ser úteis. Clique nas sugestões para fazer a pergunta completa.</p>
+
+      <h3>✅ Confirmação de Perguntas</h3>
+      <p>Para perguntas que podem ter múltiplas interpretações, o assistente pedirá confirmação antes de responder. Isso garante que você receba a informação correta.</p>
+
+      <h3>📊 Feedback e Melhoria</h3>
+      <p>Você pode avaliar as respostas como úteis ou não úteis. Isso ajuda o sistema a aprender e melhorar suas respostas futuras.</p>
+
+      <h3>🎨 Interface Intuitiva</h3>
+      <p>Use os botões de ação rápida para perguntas comuns, ou digite sua pergunta personalizada na caixa de texto.</p>
+    </div>
+
+    <div class="section">
+      <h2><i class="fas fa-cogs"></i> Funcionalidades Avançadas</h2>
+      
+      <h3>📱 Design Responsivo</h3>
+      <p>O assistente funciona perfeitamente em computadores, tablets e smartphones.</p>
+
+      <h3>⚡ Respostas Rápidas</h3>
+      <p>O sistema usa cache inteligente para fornecer respostas instantâneas para perguntas frequentes.</p>
+
+      <h3>🔒 Segurança</h3>
+      <p>Todas as suas conversas são seguras e privadas. Não armazenamos informações pessoais sensíveis.</p>
+    </div>
+
+    <div class="section">
+      <h2><i class="fas fa-exclamation-triangle"></i> Limitações</h2>
+      <p>O assistente é especializado em informações acadêmicas da UCM. Para questões muito específicas ou atualizações recentes, pode ser necessário contatar diretamente os serviços da universidade.</p>
+      
+      <h3>❌ O que o assistente NÃO pode fazer:</h3>
+      <ul>
+        <li>Responder sobre outras universidades</li>
+        <li>Fornecer informações pessoais de outros estudantes</li>
+        <li>Resolver problemas técnicos complexos do sistema</li>
+        <li>Substituir atendimento presencial para questões muito específicas</li>
+      </ul>
+    </div>
+
+    <div class="contact-info">
+      <h3><i class="fas fa-headset"></i> Precisa de Mais Ajuda?</h3>
+      <p>Se o assistente não conseguir responder sua pergunta, entre em contato diretamente com os serviços da UCM:</p>
+      
+      <div class="contact-grid">
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <div>
+            <strong>Telefone</strong>
+            <p>(+258) 23 324 809</p>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <strong>Email</strong>
+            <p>info@ucm.ac.mz</p>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <i class="fas fa-globe"></i>
+          <div>
+            <strong>Website</strong>
+            <p>www.ucm.ac.mz</p>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong>Endereço</strong>
+            <p>Rua Correia de Brito, 613<br>Bairro da Manga, Beira</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

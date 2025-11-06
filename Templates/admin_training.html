@@ -1,0 +1,657 @@
+{% extends 'base.html' %}
+{% block title %}Sistema de Treinamento - UCM{% endblock %}
+
+{% block head_extra %}
+<style>
+    .training-container {
+        background: rgba(30, 41, 59, 0.9);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        margin-top: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        position: relative;
+    }
+    
+    .training-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+        z-index: -1;
+    }
+    
+    .training-header {
+        background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        color: white;
+        padding: 25px;
+        margin: 0;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+    
+    .training-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+        z-index: -1;
+    }
+    
+    .training-content {
+        padding: 30px;
+    }
+    
+    .metric-card {
+        background: rgba(30, 41, 59, 0.8);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+        color: #f1f5f9;
+    }
+    
+    .metric-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+        z-index: -1;
+    }
+    
+    .metric-card:hover {
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        transform: translateY(-4px);
+        background: rgba(30, 41, 59, 0.9);
+        border-color: rgba(59, 130, 246, 0.5);
+    }
+    
+    .metric-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #f1f5f9;
+        margin-bottom: 5px;
+    }
+    
+    .metric-label {
+        color: #cbd5e1;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+    
+    .metric-good { color: #38a169; }
+    .metric-warning { color: #d69e2e; }
+    .metric-danger { color: #e53e3e; }
+    
+    .training-section {
+        margin-bottom: 30px;
+    }
+    
+    .section-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e2e8f0;
+    }
+    
+    .btn-training {
+        background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+        color: white;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+    
+    .btn-training::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: all 0.3s ease;
+    }
+    
+    .btn-training:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+    }
+    
+    .btn-training:hover::before {
+        left: 100%;
+    }
+    
+    .btn-training:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    .status-indicator {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: 8px;
+    }
+    
+    .status-active { background: #38a169; }
+    .status-inactive { background: #e53e3e; }
+    .status-warning { background: #d69e2e; }
+    
+    .insight-card {
+        background: rgba(30, 41, 59, 0.8);
+        border-left: 4px solid #3b82f6;
+        border-radius: 0 12px 12px 0;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #f1f5f9;
+        transition: all 0.3s ease;
+    }
+    
+    .insight-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        background: rgba(30, 41, 59, 0.9);
+    }
+    
+    .insight-high { border-left-color: #e53e3e; }
+    .insight-medium { border-left-color: #d69e2e; }
+    .insight-low { border-left-color: #38a169; }
+    
+    .loading-spinner {
+        display: none;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 10px 0;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        width: 0%;
+        transition: width 0.3s ease;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+    <div class="training-container">
+        <!-- Header -->
+        <div class="training-header">
+            <h2>🧠 Sistema de Treinamento e Otimização</h2>
+            <p>Gerencie modelos de ML, analise performance e otimize o chatbot</p>
+        </div>
+
+        <!-- Conteúdo -->
+        <div class="training-content">
+            <!-- Status dos Modelos -->
+            <div class="training-section">
+                <h3 class="section-title">📊 Status dos Modelos</h3>
+                <div class="row" id="modelsStatus">
+                    <div class="col-md-6">
+                        <div class="metric-card">
+                            <div class="metric-value" id="semanticStatus">
+                                <span class="status-indicator status-inactive"></span>
+                                Carregando...
+                            </div>
+                            <div class="metric-label">Modelo Semântico</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="metric-card">
+                            <div class="metric-value" id="sentimentStatus">
+                                <span class="status-indicator status-inactive"></span>
+                                Carregando...
+                            </div>
+                            <div class="metric-label">Análise de Sentimento</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métricas de Performance -->
+            <div class="training-section">
+                <h3 class="section-title">📈 Métricas de Performance</h3>
+                <div class="row" id="performanceMetrics">
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value metric-good" id="satisfactionRate">--</div>
+                            <div class="metric-label">Taxa de Satisfação</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value metric-warning" id="faqHitRate">--</div>
+                            <div class="metric-label">Taxa de Hit FAQ</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value metric-warning" id="geminiUsageRate">--</div>
+                            <div class="metric-label">Uso do Gemini</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="metric-card">
+                            <div class="metric-value metric-good" id="cacheHitRate">--</div>
+                            <div class="metric-label">Taxa de Hit Cache</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles de Treinamento -->
+            <div class="training-section">
+                <h3 class="section-title">🎯 Controles de Treinamento</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <button class="btn btn-training" id="runTrainingBtn" onclick="runTraining()">
+                            🚀 Executar Treinamento Completo
+                        </button>
+                        <div class="loading-spinner" id="trainingSpinner">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Treinando...</span>
+                            </div>
+                            <p>Executando treinamento... Isso pode levar alguns minutos.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <button class="btn btn-outline-primary" onclick="refreshStatus()">
+                            🔄 Atualizar Status
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Insights e Recomendações -->
+            <div class="training-section">
+                <h3 class="section-title">💡 Insights e Recomendações</h3>
+                <div id="insightsContainer">
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Carregando insights...</span>
+                        </div>
+                        <p class="mt-2">Carregando insights...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics do Cache -->
+            <div class="training-section">
+                <h3 class="section-title">🗄️ Analytics do Cache</h3>
+                <div class="row" id="cacheAnalytics">
+                    <div class="col-md-4">
+                        <div class="metric-card">
+                            <div class="metric-value" id="cacheSize">--</div>
+                            <div class="metric-label">Tamanho do Cache</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card">
+                            <div class="metric-value" id="cacheHitRate">--</div>
+                            <div class="metric-label">Taxa de Hit</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="metric-card">
+                            <div class="metric-value" id="cacheQuality">--</div>
+                            <div class="metric-label">Qualidade Média</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teste de Modelos -->
+            <div class="training-section">
+                <h3 class="section-title">🧪 Teste de Modelos</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Teste Semântico</h5>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="semanticTestQuery" 
+                                   placeholder="Digite uma pergunta para testar...">
+                        </div>
+                        <button class="btn btn-outline-primary" onclick="testSemantic()">
+                            🔍 Testar Matching Semântico
+                        </button>
+                        <div id="semanticResults" class="mt-3"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Teste de Sentimento</h5>
+                        <div class="mb-3">
+                            <textarea class="form-control" id="sentimentTestText" rows="3" 
+                                      placeholder="Digite um texto para análise de sentimento..."></textarea>
+                        </div>
+                        <button class="btn btn-outline-primary" onclick="testSentiment()">
+                            😊 Analisar Sentimento
+                        </button>
+                        <div id="sentimentResults" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Carregar dados iniciais
+    document.addEventListener('DOMContentLoaded', function() {
+        loadTrainingStatus();
+        loadPerformanceMetrics();
+        loadInsights();
+        loadCacheAnalytics();
+    });
+
+    // Carregar status dos modelos
+    async function loadTrainingStatus() {
+        try {
+            const response = await fetch('/api/admin/training/status');
+            const data = await response.json();
+            
+            if (data.error) {
+                console.error('Erro ao carregar status:', data.error);
+                return;
+            }
+            
+            // Atualizar status dos modelos
+            updateModelStatus('semanticStatus', data.models_status.semantic_model);
+            updateModelStatus('sentimentStatus', data.models_status.sentiment_model);
+            
+        } catch (error) {
+            console.error('Erro ao carregar status:', error);
+        }
+    }
+
+    function updateModelStatus(elementId, isActive) {
+        const element = document.getElementById(elementId);
+        if (!element) {
+            console.error('Elemento não encontrado:', elementId);
+            return;
+        }
+        
+        const indicator = element.querySelector('.status-indicator');
+        if (!indicator) {
+            console.error('Indicador não encontrado no elemento:', elementId);
+            return;
+        }
+        
+        // Encontrar o texto que não é o indicador
+        const textElements = element.querySelectorAll('span');
+        let textElement = null;
+        for (let span of textElements) {
+            if (!span.classList.contains('status-indicator')) {
+                textElement = span;
+                break;
+            }
+        }
+        
+        if (!textElement) {
+            // Se não encontrar span, usar o próprio elemento
+            textElement = element;
+        }
+        
+        if (isActive) {
+            indicator.className = 'status-indicator status-active';
+            textElement.textContent = 'Ativo';
+        } else {
+            indicator.className = 'status-indicator status-inactive';
+            textElement.textContent = 'Inativo';
+        }
+    }
+
+    // Carregar métricas de performance
+    async function loadPerformanceMetrics() {
+        try {
+            const response = await fetch('/api/admin/analytics/performance');
+            const data = await response.json();
+            
+            if (data.error) {
+                console.error('Erro ao carregar métricas:', data.error);
+                return;
+            }
+            
+            // Atualizar métricas
+            const satisfactionRate = document.getElementById('satisfactionRate');
+            const faqHitRate = document.getElementById('faqHitRate');
+            const geminiUsageRate = document.getElementById('geminiUsageRate');
+            const cacheHitRate = document.getElementById('cacheHitRate');
+            
+            if (satisfactionRate) satisfactionRate.textContent = data.user_satisfaction_rate + '%';
+            if (faqHitRate) faqHitRate.textContent = data.faq_hit_rate + '%';
+            if (geminiUsageRate) geminiUsageRate.textContent = data.gemini_usage_rate + '%';
+            if (cacheHitRate) cacheHitRate.textContent = data.cache_hit_rate + '%';
+            
+        } catch (error) {
+            console.error('Erro ao carregar métricas:', error);
+        }
+    }
+
+    // Carregar insights
+    async function loadInsights() {
+        try {
+            const response = await fetch('/api/admin/analytics/insights');
+            const data = await response.json();
+            
+            if (data.error) {
+                console.error('Erro ao carregar insights:', data.error);
+                return;
+            }
+            
+            const container = document.getElementById('insightsContainer');
+            
+            if (data.insights && data.insights.length > 0) {
+                let html = '';
+                data.insights.forEach(insight => {
+                    const priorityClass = `insight-${insight.priority}`;
+                    html += `
+                        <div class="insight-card ${priorityClass}">
+                            <h6><strong>${insight.title}</strong></h6>
+                            <p>${insight.description}</p>
+                            <small><strong>Recomendação:</strong> ${insight.recommendation}</small>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            } else {
+                container.innerHTML = '<div class="text-center py-4"><p class="text-muted">Nenhum insight disponível no momento.</p></div>';
+            }
+            
+        } catch (error) {
+            console.error('Erro ao carregar insights:', error);
+        }
+    }
+
+    // Carregar analytics do cache
+    async function loadCacheAnalytics() {
+        try {
+            const response = await fetch('/api/admin/analytics/cache');
+            const data = await response.json();
+            
+            if (data.error) {
+                console.error('Erro ao carregar analytics do cache:', data.error);
+                return;
+            }
+            
+            // Atualizar métricas do cache
+            const cacheSize = document.getElementById('cacheSize');
+            const cacheHitRate = document.getElementById('cacheHitRate');
+            const cacheQuality = document.getElementById('cacheQuality');
+            
+            if (cacheSize) cacheSize.textContent = data.cache_stats.size;
+            if (cacheHitRate) cacheHitRate.textContent = (data.cache_stats.hit_rate * 100).toFixed(1) + '%';
+            if (cacheQuality) cacheQuality.textContent = data.avg_quality.toFixed(2);
+            
+        } catch (error) {
+            console.error('Erro ao carregar analytics do cache:', error);
+        }
+    }
+
+    // Executar treinamento
+    async function runTraining() {
+        const btn = document.getElementById('runTrainingBtn');
+        const spinner = document.getElementById('trainingSpinner');
+        
+        btn.disabled = true;
+        spinner.style.display = 'block';
+        
+        try {
+            const response = await fetch('/api/admin/training/run', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'}
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                alert('✅ Treinamento executado com sucesso!');
+                loadTrainingStatus();
+                loadPerformanceMetrics();
+            } else {
+                alert('❌ Erro no treinamento: ' + result.message);
+            }
+            
+        } catch (error) {
+            console.error('Erro ao executar treinamento:', error);
+            alert('❌ Erro ao executar treinamento');
+        } finally {
+            btn.disabled = false;
+            spinner.style.display = 'none';
+        }
+    }
+
+    // Atualizar status
+    function refreshStatus() {
+        loadTrainingStatus();
+        loadPerformanceMetrics();
+        loadInsights();
+        loadCacheAnalytics();
+    }
+
+    // Testar modelo semântico
+    async function testSemantic() {
+        const query = document.getElementById('semanticTestQuery').value.trim();
+        if (!query) {
+            alert('Digite uma pergunta para testar');
+            return;
+        }
+        
+        try {
+            const response = await fetch('/api/admin/ml/semantic-suggestions', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({query: query})
+            });
+            
+            const data = await response.json();
+            const resultsDiv = document.getElementById('semanticResults');
+            
+            if (!resultsDiv) {
+                console.error('Elemento semanticResults não encontrado');
+                return;
+            }
+            
+            if (data.suggestions && data.suggestions.length > 0) {
+                let html = '<h6>Sugestões encontradas:</h6><ul>';
+                data.suggestions.forEach(suggestion => {
+                    html += `<li>FAQ ${suggestion.faq_id} - Similaridade: ${(suggestion.similarity * 100).toFixed(1)}%</li>`;
+                });
+                html += '</ul>';
+                resultsDiv.innerHTML = html;
+            } else {
+                resultsDiv.innerHTML = '<p class="text-muted">Nenhuma sugestão encontrada.</p>';
+            }
+            
+        } catch (error) {
+            console.error('Erro no teste semântico:', error);
+            document.getElementById('semanticResults').innerHTML = '<p class="text-danger">Erro no teste</p>';
+        }
+    }
+
+    // Testar análise de sentimento
+    async function testSentiment() {
+        const text = document.getElementById('sentimentTestText').value.trim();
+        if (!text) {
+            alert('Digite um texto para analisar');
+            return;
+        }
+        
+        try {
+            const response = await fetch('/api/admin/ml/sentiment-analysis', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({text: text})
+            });
+            
+            const data = await response.json();
+            const resultsDiv = document.getElementById('sentimentResults');
+            
+            if (!resultsDiv) {
+                console.error('Elemento sentimentResults não encontrado');
+                return;
+            }
+            
+            const sentimentEmoji = {
+                'positive': '😊',
+                'negative': '😞',
+                'neutral': '😐'
+            };
+            
+            resultsDiv.innerHTML = `
+                <div class="alert alert-info">
+                    <strong>Sentimento:</strong> ${sentimentEmoji[data.sentiment]} ${data.sentiment}<br>
+                    <strong>Confiança:</strong> ${(data.confidence * 100).toFixed(1)}%
+                </div>
+            `;
+            
+        } catch (error) {
+            console.error('Erro na análise de sentimento:', error);
+            const resultsDiv = document.getElementById('sentimentResults');
+            if (resultsDiv) {
+                resultsDiv.innerHTML = '<p class="text-danger">Erro na análise</p>';
+            }
+        }
+    }
+</script>
+{% endblock %}

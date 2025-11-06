@@ -1,0 +1,92 @@
+{
+  "matricula_queries": [
+    "Como fazer matrícula na UCM?",
+    "Processo de matrícula",
+    "Como me matricular?",
+    "Documentos para matrícula",
+    "Prazos de matrícula",
+    "Como me inscrever?",
+    "Processo de inscrição",
+    "Admissão na UCM",
+    "Como candidatar-me?",
+    "Requisitos para matrícula",
+    "Taxas de matrícula",
+    "Período de matrícula",
+    "Matrícula extraordinária",
+    "Rematrícula",
+    "Cancelamento de matrícula"
+  ],
+  "matricula_responses": [
+    "📝 **Processo de Matrícula na UCM**\n\n**Prazos de Matrícula:**\n• Período normal: Janeiro a Fevereiro\n• Matrícula extraordinária: Março\n• Rematrícula: Dezembro a Janeiro\n\n**Documentação Necessária:**\n• Bilhete de Identidade (original e cópia)\n• Certificado de conclusão do ensino médio\n• 2 fotos 3x4\n• Comprovativo de pagamento das taxas\n• Formulário de matrícula preenchido\n\n**📞 Contactos para Matrícula:**\n• Telefone: (+258) 23 324 809\n• Email: academico@ucm.ac.mz",
+    "📋 **Requisitos para Matrícula**\n\n**Documentos Necessários:**\n• Bilhete de Identidade (original e cópia)\n• Certificado de conclusão do ensino médio\n• 2 fotos 3x4\n• Formulário de matrícula preenchido\n• Comprovativo de pagamento das taxas\n\n**Prazos Importantes:**\n• Matrícula normal: Janeiro a Fevereiro\n• Matrícula extraordinária: Março\n• Rematrícula: Dezembro a Janeiro",
+    "⏰ **Prazos de Matrícula UCM**\n\n**Calendário Acadêmico:**\n• Matrícula Normal: Janeiro a Fevereiro\n• Matrícula Extraordinária: Março (casos excepcionais)\n• Rematrícula: Dezembro a Janeiro\n\n**⏰ Importante:** Prazos devem ser rigorosamente cumpridos!\n\n**📞 Para Dúvidas:**\n• Telefone: (+258) 23 324 809\n• Email: academico@ucm.ac.mz"
+  ],
+  "matricula_keywords": [
+    "matrícula",
+    "matricula",
+    "inscrição",
+    "inscricao",
+    "como",
+    "fazer",
+    "processo",
+    "passos",
+    "etapas",
+    "procedimento",
+    "requisitos",
+    "documentos",
+    "prazos",
+    "período",
+    "periodo",
+    "taxas",
+    "valores",
+    "pagamento",
+    "extraordinária",
+    "extraordinaria",
+    "rematrícula",
+    "rematricula",
+    "cancelamento"
+  ],
+  "matricula_synonyms": {
+    "matricular": [
+      "inscrever",
+      "candidatar",
+      "admitir",
+      "registrar",
+      "efetuar"
+    ],
+    "matrícula": [
+      "inscrição",
+      "candidatura",
+      "admissão",
+      "registro",
+      "processo"
+    ],
+    "como": [
+      "processo",
+      "procedimento",
+      "passos",
+      "etapas",
+      "método"
+    ],
+    "fazer": [
+      "realizar",
+      "efetuar",
+      "completar",
+      "executar",
+      "processar"
+    ],
+    "documentos": [
+      "papéis",
+      "certificados",
+      "comprovativos",
+      "requisitos"
+    ],
+    "prazos": [
+      "datas",
+      "períodos",
+      "cronograma",
+      "calendário",
+      "timeline"
+    ]
+  }
+}

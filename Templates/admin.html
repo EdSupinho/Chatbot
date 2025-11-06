@@ -1,0 +1,902 @@
+{% extends 'base.html' %}
+{% block title %}Painel Administrativo - UCM{% endblock %}
+
+{% block head_extra %}
+<style>
+   
+    body {
+        padding-top: 80px !important;
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 30%, #0ea5e9 70%, #06b6d4 100%);
+        min-height: 100vh;
+        color: #1e293b;
+        position: relative;
+        overflow-x: hidden;
+    }
+    
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+        z-index: 1;
+        animation: float 25s ease-in-out infinite;
+    }
+    
+    body > * {
+        position: relative;
+        z-index: 2;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        25% { transform: translateY(-15px) rotate(1deg); }
+        50% { transform: translateY(-8px) rotate(-1deg); }
+        75% { transform: translateY(-12px) rotate(0.5deg); }
+    }
+    
+    /* Main Admin Container */
+    .admin-container {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+        border-radius: 24px;
+        box-shadow: 0 16px 48px rgba(37, 99, 235, 0.3), 0 8px 24px rgba(14, 165, 233, 0.2);
+        margin: 2rem auto;
+        max-width: 1400px;
+        overflow: hidden;
+        border: 3px solid rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        position: relative;
+    }
+    
+    .admin-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+        z-index: 1;
+    }
+    
+    .admin-container > * {
+        position: relative;
+        z-index: 2;
+    }
+    
+    /* Dark theme for admin */
+    [data-theme="dark"] .admin-container {
+        background: #1e293b !important;
+        border: 1px solid #334155 !important;
+        color: #f1f5f9 !important;
+    }
+    
+    [data-theme="dark"] .admin-header {
+        background: #1e40af !important;
+        color: white !important;
+    }
+    
+    [data-theme="dark"] .card {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+        color: #f1f5f9 !important;
+    }
+    
+    [data-theme="dark"] .form-control {
+        background: #1e293b !important;
+        border-color: #475569 !important;
+        color: #f1f5f9 !important;
+    }
+    
+    [data-theme="dark"] .form-control:focus {
+        background: #1e293b !important;
+        border-color: #3b82f6 !important;
+        color: #f1f5f9 !important;
+    }
+    
+    [data-theme="dark"] .btn-light {
+        background: #334155 !important;
+        color: #f1f5f9 !important;
+        border-color: #475569 !important;
+    }
+    
+    [data-theme="dark"] .btn-light:hover {
+        background: #475569 !important;
+        color: #f1f5f9 !important;
+    }
+    
+    [data-theme="dark"] .admin-card {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+        color: #f1f5f9 !important;
+    }
+    
+    [data-theme="dark"] .card-title {
+        color: #f1f5f9 !important;
+    }
+    
+    [data-theme="dark"] .form-label {
+        color: #f1f5f9 !important;
+    }
+    
+    [data-theme="dark"] .text-danger {
+        color: #f87171 !important;
+    }
+    
+    [data-theme="dark"] .btn-outline-primary {
+        background: #334155 !important;
+        border-color: #475569 !important;
+        color: #f1f5f9 !important;
+    }
+    
+    [data-theme="dark"] .btn-outline-primary:hover {
+        background: #1e40af !important;
+        border-color: #1e40af !important;
+        color: white !important;
+    }
+    
+    [data-theme="dark"] .btn-success {
+        background: #10b981 !important;
+        border-color: #059669 !important;
+    }
+    
+    [data-theme="dark"] .btn-success:hover {
+        background: #059669 !important;
+    }
+    
+    /* Admin Header */
+    .admin-header {
+        background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+        color: white;
+        padding: 2.5rem 2rem;
+        margin: 0;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+    }
+    
+    .admin-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        opacity: 0.3;
+    }
+    
+    .admin-header h2 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+    
+    .header-actions .btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        font-weight: 600;
+    }
+    
+    .header-actions .btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(255, 255, 255, 0.3);
+    }
+    
+    .header-actions .btn-danger {
+        background: rgba(239, 68, 68, 0.8);
+        border-color: rgba(239, 68, 68, 0.9);
+    }
+    
+    .header-actions .btn-danger:hover {
+        background: rgba(220, 38, 38, 0.9);
+        border-color: rgba(220, 38, 38, 1);
+    }
+    
+    .admin-header .header-actions {
+        gap: 10px;
+    }
+    
+    .admin-header .btn {
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: white;
+        border-radius: 25px;
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+    }
+    
+    .admin-header .btn:hover {
+        background: rgba(255,255,255,0.25);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    
+    /* Conteúdo do painel */
+    .admin-content {
+        padding: 30px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(248, 250, 252, 0.05));
+        color: #1e293b;
+    }
+    
+    /* Cards melhorados */
+    .admin-card {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+        border: 2px solid rgba(37, 99, 235, 0.3);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+        margin-bottom: 25px;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        color: #1e293b;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .admin-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+        z-index: 1;
+    }
+    
+    .admin-card > * {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .admin-card:hover {
+        box-shadow: 0 16px 40px rgba(37, 99, 235, 0.3);
+        transform: translateY(-4px);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+        border-color: rgba(37, 99, 235, 0.6);
+    }
+    
+    .admin-card .card-body {
+        padding: 25px;
+    }
+    
+    .admin-card .card-title {
+        color: #2563eb;
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid rgba(37, 99, 235, 0.3);
+        text-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+    }
+    
+    /* Formulários melhorados */
+    .form-label {
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 8px;
+    }
+    
+    .form-control {
+        border: 2px solid rgba(37, 99, 235, 0.3);
+        border-radius: 12px;
+        padding: 12px 16px;
+        transition: all 0.2s ease;
+        font-size: 0.95rem;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(5px);
+        color: #1e293b;
+        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1);
+    }
+    
+    .form-control:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2), 0 8px 24px rgba(37, 99, 235, 0.15);
+        transform: none;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        color: #1e293b;
+    }
+    
+    /* Botões melhorados */
+    .btn {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 10px 20px;
+        transition: all 0.2s ease;
+        border: none;
+        backdrop-filter: blur(5px);
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .btn-success::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: all 0.3s ease;
+    }
+    
+    .btn-success:hover {
+        background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+    
+    .btn-success:hover::before {
+        left: 100%;
+    }
+    
+    .btn-primary {
+        background: var(--ucm-blue);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background: var(--ucm-blue-2);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(20, 61, 115, 0.3);
+    }
+    
+    .btn-outline-primary {
+        border: 2px solid var(--ucm-blue);
+        color: var(--ucm-blue);
+        background: transparent;
+    }
+    
+    .btn-outline-primary:hover {
+        background: var(--ucm-blue);
+        color: white;
+        transform: translateY(-1px);
+    }
+    
+    .btn-outline-secondary {
+        border: 2px solid #6b7280;
+        color: #6b7280;
+        background: transparent;
+    }
+    
+    .btn-outline-secondary:hover {
+        background: #6b7280;
+        color: white;
+        transform: translateY(-1px);
+    }
+    
+    .btn-danger {
+        background: #ef4444;
+        color: white;
+    }
+    
+    .btn-danger:hover {
+        background: #dc2626;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+    
+    /* Tabela melhorada */
+    .admin-table {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        background: rgba(30, 41, 59, 0.8);
+        backdrop-filter: blur(5px);
+        color: #f1f5f9;
+    }
+    
+    .admin-table thead th {
+        background: rgba(15, 23, 42, 0.9);
+        color: #f1f5f9;
+        font-weight: 600;
+        border-bottom: 2px solid #475569;
+        padding: 16px;
+        backdrop-filter: blur(10px);
+    }
+    
+    .admin-table tbody td {
+        padding: 16px;
+        vertical-align: middle;
+        border-bottom: 1px solid #475569;
+        background: rgba(30, 41, 59, 0.5);
+        color: #f1f5f9;
+    }
+    
+    .admin-table tbody tr:hover {
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(5px);
+    }
+    
+    /* Ações da tabela */
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+    
+    .action-buttons form {
+        margin: 0;
+    }
+    
+    .action-buttons .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    
+    /* Campo de pesquisa */
+    .search-input {
+        max-width: 300px;
+        border-radius: 25px;
+        padding-left: 20px;
+    }
+    
+    /* Alertas melhorados */
+    .alert {
+        border: none;
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 20px;
+        backdrop-filter: blur(10px);
+    }
+    
+    .alert-success {
+        background: rgba(30, 41, 59, 0.8);
+        color: #10b981;
+        border-left: 4px solid #10b981;
+    }
+    
+    .alert-danger {
+        background: rgba(30, 41, 59, 0.8);
+        color: #ef4444;
+        border-left: 4px solid #ef4444;
+    }
+    
+    /* Seção de upload de arquivo */
+    .file-upload-section {
+        background: rgba(30, 41, 59, 0.8);
+        border: 2px dashed #475569;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        transition: all 0.2s ease;
+        backdrop-filter: blur(5px);
+        color: #f1f5f9;
+    }
+    
+    .file-upload-section:hover {
+        border-color: #3b82f6;
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(10px);
+    }
+    
+    /* Tags input melhorado */
+    .tags-container {
+        position: relative;
+    }
+    
+    .tags-input-group {
+        display: flex;
+        gap: 10px;
+        align-items: stretch;
+    }
+    
+    .tags-input-group .form-control {
+        flex: 1;
+    }
+    
+    /* Resultados de duplicatas */
+    #dupResults {
+        background: rgba(30, 41, 59, 0.8);
+        border: 1px solid #475569;
+        border-radius: 6px;
+        padding: 10px;
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: #94a3b8;
+        backdrop-filter: blur(5px);
+    }
+    
+    /* Responsividade */
+    @media (max-width: 768px) {
+        .admin-header {
+            padding: 20px;
+        }
+        
+        .admin-header .d-flex {
+            flex-direction: column;
+            gap: 15px;
+            align-items: stretch;
+        }
+        
+        .admin-content {
+            padding: 20px;
+        }
+        
+        .admin-card .card-body {
+            padding: 20px;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .search-input {
+            max-width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-narrow">
+    <div class="admin-container">
+        <!-- Header do Painel Admin -->
+        <div class="admin-header">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2>🏛️ Painel Administrativo UCM</h2>
+                {% if session.get('admin_logged') %}
+                <div class="d-flex header-actions">
+                    <a href="{{ url_for('admin_perguntas_nao_respondidas') }}" class="btn position-relative">
+                        📝 Perguntas Não Respondidas
+                        {% if perguntas_pendentes > 0 %}
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ perguntas_pendentes }}
+                        </span>
+                        {% endif %}
+                    </a>
+                    
+                    <a href="{{ url_for('admin_stats_view') }}" class="btn">
+                        📈 Estatísticas
+                    </a>
+                    <!---->
+                    <!--
+                    <a href="{{ url_for('admin_training') }}" class="btn">
+                        🧠 Treinamento
+                    </a>
+                -->
+                    
+                    <a href="{{ url_for('export_faqs_csv') }}" class="btn">
+                        ⬇️ Exportar CSV
+                    </a>
+                    <a href="{{ url_for('home') }}" class="btn">
+                        ⬅️ Voltar
+                    </a>
+                    
+                    <a href="{{ url_for('admin_logout') }}" class="btn btn-danger">
+                        🚪 Sair
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Conteúdo do Painel -->
+        <div class="admin-content">
+            <!-- Mensagens Flash -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Adicionar FAQ -->
+            <div class="admin-card">
+                <div class="card-body">
+                    <h5 class="card-title">➕ Adicionar Nova FAQ</h5>
+                    <form id="newFaqForm" method="POST" action="{{ url_for('add_faq') }}">
+                        {{ form.hidden_tag() }}
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="pergunta" class="form-label">Pergunta <span class="text-danger">*</span></label>
+                                {{ form.pergunta(class="form-control", placeholder="Digite a pergunta aqui...", required=True) }}
+                                {% if form.pergunta.errors %}
+                                    <div class="text-danger mt-1">{{ form.pergunta.errors[0] }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="resposta" class="form-label">Resposta <span class="text-danger">*</span></label>
+                                {{ form.resposta(class="form-control", placeholder="Digite a resposta detalhada...", rows=4, required=True) }}
+                                {% if form.resposta.errors %}
+                                    <div class="text-danger mt-1">{{ form.resposta.errors[0] }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <label for="tags" class="form-label">🏷️ Tags (separadas por vírgula)</label>
+                                <div class="tags-input-group">
+                                    {{ form.tags(class="form-control", placeholder="Ex.: matrícula, cursos, bolsas de estudo", id='tagsInput') }}
+                                    <button type="button" class="btn btn-outline-primary" id="btnSuggestTags">
+                                        ✨ Sugerir
+                                    </button>
+                                </div>
+                                {% if form.tags.errors %}
+                                    <div class="text-danger mt-1">{{ form.tags.errors[0] }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <button type="button" class="btn btn-outline-secondary" id="btnCheckDuplicates">
+                                    🔍 Verificar Duplicadas
+                                </button>
+                                <div id="dupResults" class="mt-2" style="display: none;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-12">
+                                {{ form.submit(class="btn btn-success", value="💾 Salvar FAQ") }}
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Importar CSV -->
+            <div class="admin-card">
+                <div class="card-body">
+                    <h5 class="card-title">📂 Importar FAQs (CSV)</h5>
+                    <div class="file-upload-section">
+                        <form action="{{ url_for('import_faqs') }}" method="POST" enctype="multipart/form-data" onsubmit="return confirm('Importar FAQs do arquivo CSV?');">
+                            <div class="row g-3 align-items-center justify-content-center">
+                                <div class="col-md-6">
+                                    <input class="form-control" type="file" name="file" accept=".csv" required>
+                                </div>
+                                <div class="col-md-6 d-flex gap-2 justify-content-center">
+                                    <button type="submit" class="btn btn-success">
+                                        📤 Importar
+                                    </button>
+                                    <a class="btn btn-outline-secondary" href="{{ url_for('export_faqs_csv') }}">
+                                        📄 Modelo CSV
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="form-text mt-3">
+                                <strong>Formato esperado:</strong> Colunas: id, pergunta, resposta, tags<br>
+                                <em>Dica:</em> Use ponto e vírgula (;) no lugar de vírgulas dentro dos campos para evitar conflitos.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de FAQs -->
+            <div class="admin-card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title m-0">📋 FAQs Cadastradas</h5>
+                        <input id="faqSearch" class="form-control search-input" placeholder="🔎 Pesquisar FAQs...">
+                    </div>
+                    
+                    {% if faqs %}
+                        <div class="table-responsive">
+                            <table class="table admin-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" style="width: 60px;">ID</th>
+                                        <th scope="col">Pergunta</th>
+                                        <th scope="col">Resposta</th>
+                                        <th scope="col">Tags</th>
+                                        <th scope="col" style="width: 150px;">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="faqTableBody">
+                                    {% for faq in faqs %}
+                                        <tr>
+                                            <td><span class="badge bg-primary">#{{ faq.id }}</span></td>
+                                            <td><strong>{{ faq.pergunta }}</strong></td>
+                                            <td>{{ faq.resposta | truncate(80, true) }}</td>
+                                            <td>
+                                                {% if faq.tags %}
+                                                    {% for tag in faq.tags.split(',') %}
+                                                        <span class="badge bg-light text-dark me-1">{{ tag.strip() }}</span>
+                                                    {% endfor %}
+                                                {% else %}
+                                                    <span class="text-muted">Sem tags</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="action-buttons">
+                                                <a href="{{ url_for('edit_faq', faq_id=faq.id) }}" class="btn btn-primary btn-sm">
+                                                    ✏️ Editar
+                                                </a>
+                                                <form action="{{ url_for('delete_faq', faq_id=faq.id) }}" method="POST" onsubmit="return confirm('❌ Tem certeza que deseja excluir esta FAQ?');">
+                                                    {{ form.hidden_tag() }}
+                                                    <button type="submit" class="btn btn-danger btn-sm">
+                                                        🗑️ Excluir
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <div class="mb-3" style="font-size: 3rem;">📝</div>
+                            <h6 class="text-muted">Nenhuma FAQ cadastrada ainda</h6>
+                            <p class="text-muted">Adicione sua primeira FAQ usando o formulário acima.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Busca em tempo real
+    const faqSearch = document.getElementById('faqSearch');
+    if (faqSearch) {
+        faqSearch.addEventListener('input', function() {
+            const term = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#faqTableBody tr');
+            let visibleCount = 0;
+            
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                const isVisible = text.includes(term);
+                row.style.display = isVisible ? '' : 'none';
+                if (isVisible) visibleCount++;
+            });
+            
+            // Opcional: mostrar contador de resultados
+            console.log(`${visibleCount} FAQs encontradas`);
+        });
+    }
+
+    // Verificar duplicatas
+    const btnCheckDuplicates = document.getElementById('btnCheckDuplicates');
+    const dupResults = document.getElementById('dupResults');
+    if (btnCheckDuplicates) {
+        btnCheckDuplicates.addEventListener('click', async () => {
+            const pergunta = document.querySelector('input[name="pergunta"]').value.trim();
+            
+            if (!pergunta) {
+                showToast('Digite uma pergunta primeiro', 'warning');
+                return;
+            }
+            
+            dupResults.style.display = 'block';
+            dupResults.innerHTML = '<div class="text-center"><div class="spinner-border spinner-border-sm me-2"></div>Verificando...</div>';
+            
+            try {
+                const res = await fetch('/admin/faqs/check-duplicates', {
+                    method: 'POST', 
+                    headers: {'Content-Type': 'application/json'}, 
+                    body: JSON.stringify({pergunta})
+                });
+                
+                if (!res.ok) throw new Error('Erro na requisição');
+                
+                const data = await res.json();
+                
+                if (!data.duplicates || data.duplicates.length === 0) {
+                    dupResults.innerHTML = '<div class="text-success">✅ Nenhuma pergunta similar encontrada.</div>';
+                } else {
+                    const duplicatesHtml = data.duplicates
+                        .map(d => `<div class="border-start border-warning ps-2 mb-1"><strong>#${d.id}</strong> (${Math.round(d.score * 100)}%): ${d.pergunta}</div>`)
+                        .join('');
+                    dupResults.innerHTML = `<div class="text-warning">⚠️ Perguntas similares encontradas:</div>${duplicatesHtml}`;
+                }
+            } catch (error) {
+                dupResults.innerHTML = '<div class="text-danger">❌ Erro ao verificar duplicatas.</div>';
+            }
+        });
+    }
+
+    // Sugerir tags
+    const btnSuggestTags = document.getElementById('btnSuggestTags');
+    const tagsInput = document.getElementById('tagsInput');
+    if (btnSuggestTags) {
+        btnSuggestTags.addEventListener('click', async () => {
+            const pergunta = document.querySelector('input[name="pergunta"]').value.trim();
+            const resposta = document.querySelector('textarea[name="resposta"]').value.trim();
+            
+            if (!pergunta && !resposta) {
+                showToast('Digite uma pergunta ou resposta primeiro', 'warning');
+                return;
+            }
+            
+            const originalText = btnSuggestTags.innerHTML;
+            btnSuggestTags.innerHTML = '<div class="spinner-border spinner-border-sm me-1"></div>Sugerindo...';
+            btnSuggestTags.disabled = true;
+            
+            try {
+                const res = await fetch('/admin/faqs/suggest-tags', {
+                    method: 'POST', 
+                    headers: {'Content-Type': 'application/json'}, 
+                    body: JSON.stringify({pergunta, resposta})
+                });
+                
+                if (!res.ok) throw new Error('Erro na requisição');
+                
+                const data = await res.json();
+                
+                if (data.suggested) {
+                    const currentTags = tagsInput.value.trim();
+                    if (currentTags) {
+                        tagsInput.value = currentTags + ', ' + data.suggested;
+                    } else {
+                        tagsInput.value = data.suggested;
+                    }
+                    showToast('Tags sugeridas com sucesso!', 'success');
+                } else {
+                    showToast('Nenhuma tag foi sugerida', 'info');
+                }
+            } catch (error) {
+                showToast('Erro ao sugerir tags', 'danger');
+            } finally {
+                btnSuggestTags.innerHTML = originalText;
+                btnSuggestTags.disabled = false;
+            }
+        });
+    }
+
+    // Melhorar feedback visual nos formulários
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+        });
+    });
+
+    // Confirmações mais elegantes
+    document.querySelectorAll('form[onsubmit*="confirm"]').forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const isDelete = this.action.includes('delete');
+            const message = isDelete ? 
+                'Tem certeza que deseja excluir esta FAQ? Esta ação não pode ser desfeita.' :
+                'Confirmar esta ação?';
+            
+            if (confirm(message)) {
+                this.submit();
+            }
+        });
+    });
+</script>
+{% endblock %}

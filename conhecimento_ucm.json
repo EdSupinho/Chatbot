@@ -1,0 +1,98 @@
+{
+  "informacoes_institucionais": {
+    "nome": "Universidade Católica de Moçambique (UCM)",
+    "contatos": {
+      "telefone": "(+258) 23 324 809",
+      "email": "info@ucm.ac.mz",
+      "website": "www.ucm.ac.mz"
+    },
+    "localizacoes": {
+      "campus_principal": {
+        "cidade": "Beira",
+        "endereco": "Rua Correia de Brito, 613 - Bairro da Manga"
+      },
+      "polos": ["Maputo", "Tete", "Nampula", "Pemba"]
+    },
+    "faculdades": [
+      "Ciências da Saúde",
+      "Gestão de Turismo e Informática", 
+      "Arquitetura e Urbanismo",
+      "Direito",
+      "Educação e Comunicação",
+      "Ciências Agrárias"
+    ],
+        "modalidades_ensino": {
+      "presencial": "Aulas presenciais nos campi da UCM",
+      "semi_presencial": "Combinação de aulas presenciais e online",
+      "pos_graduacao": "Cursos de pós-graduação, mestrado e doutoramento"
+    }
+  },
+  
+  "sinonimos": {
+    "notas": ["nota", "classificação", "resultado", "avaliação", "prova", "exame"],
+    "consultar": ["ver", "visualizar", "acessar", "verificar"],
+    "disciplinas": ["matérias", "cadeiras", "cursos"],
+    "portal": ["sistema", "plataforma", "site"],
+    "login": ["acesso", "entrada", "autenticação"],
+    "problemas": ["dificuldades", "erros", "falhas"],
+    "horarios": ["horários", "cronograma", "agenda"],
+    "propinas": ["mensalidades", "pagamentos", "valores", "taxas"],
+    "matricular": ["inscrever", "candidatar", "admitir"],
+    "curso": ["graduação", "licenciatura", "bacharelado"],
+    "onde": ["localização", "endereço", "situado"],
+    "biblioteca": ["livraria", "acervo", "recursos"],
+    "contato": ["contatar", "falar", "comunicar"]
+  },
+  
+  "stopwords": [
+    "a", "o", "os", "as", "de", "da", "do", "das", "dos", "e", "em", "no", "na", "nas", "nos",
+    "um", "uma", "uns", "umas", "para", "por", "sobre", "com", "sem", "ao", "aos", "à", "às",
+    "que", "qual", "quais", "como", "onde", "quando", "porque", "por que", "quanto", "quanta"
+  ],
+  
+  "patterns_intencoes": {
+    "localizacao": "\\b(onde|localiza|fica|endere[çc]o|local|campus|s[íi]tio|mapa|chegar|encontrar)\\b",
+    "cursos": "\\b(curso|faculdade|carreira|licenciatura|mestrado|doutorado|forma[çc][aã]o|gradua[çc][aã]o|disciplina|grade)\\b",
+    "matricula": "\\b(matricu?la|inscri[çc][aã]o|candidatura|admiss[ãa]o|ingresso)\\b",
+    "biblioteca": "\\b(biblioteca|livro|estudar|pesquisa|empr[ée]stimo|acad[êe]mico|refer[êe]ncia)\\b",
+    "contacto": "\\b(contacto|contato|telefone|email|falar|ligar|chamar|whatsapp|fale\\s+conosco)\\b",
+    "propinas": "\\b(propina|mensalidade|custo|pre[çc]o|pagar|pagamento|taxa|financeiro|bolsa)\\b",
+    "horario": "\\b(hor[áa]rio|funcionamento|abre|fecha|atendimento|expediente|dura[çc][aã]o)\\b",
+    "notas": "\\b(nota|classifica[çc][aã]o|resultado|avalia[çc][aã]o|exame|prova|califica[çc][aã]o)\\b",
+    "modalidades": "\\b(modalidade|tipo|forma|ensino|presencial|semi.presencial|online|dist[âa]ncia|pos.gradua[çc][aã]o|mestrado|doutorado|gradua[çc][aã]o)\\b"
+  },
+  
+    "templates_respostas": {
+      "horario": {
+        "titulo": "🕒 **Horários na UCM**",
+        "conteudo": "**Horários de Funcionamento:**\\n• Secretaria: Segunda a Sexta, 8h-17h\\n• Biblioteca: Segunda a Sexta 8h-18h, Sábado 8h-12h\\n• Aulas: Horários variam por curso e semestre\\n\\n**📚 Para Consultar Seus Horários:**\\n• Acesse o portal do estudante\\n• Consulte o calendário académico\\n• Contacte seu coordenador de curso",
+        "contactos": "**📞 Informações Atualizadas:**\\n• Telefone: (+258) 23 324 809\\n• Email: info@ucm.ac.mz\\n• Website: www.ucm.ac.mz"
+      },
+      "propinas": {
+        "titulo": "💵 **Propinas e Mensalidades**",
+        "conteudo": "**Sobre Valores na UCM:**\\n• Valores variam conforme o curso e faculdade\\n• Existem diferentes modalidades de pagamento\\n• Possibilidade de bolsas e financiamento estudantil\\n\\n**📋 Para Valores Atualizados:**\\n• Consulte o site oficial da UCM\\n• Contacte os serviços académicos\\n• Verifique edital de propinas atual",
+        "contactos": "**📞 Contactos Financeiros:**\\n• Serviços Académicos: (+258) 23 324 809\\n• Email: info@ucm.ac.mz\\n\\n**💡 Importante:** Valores são atualizados anualmente, consulte sempre a informação mais recente."
+      },
+      "matricula": {
+        "titulo": "📝 **Processo de Matrícula na UCM**",
+        "conteudo": "**Prazos de Matrícula:**\\n• Período normal: Janeiro a Fevereiro\\n• Matrícula extraordinária: Março (casos excepcionais)\\n• Rematrícula: Dezembro a Janeiro\\n\\n**Documentação Necessária:**\\n• Bilhete de Identidade (original e cópia)\\n• Certificado de conclusão do ensino médio\\n• 2 fotos 3x4\\n• Comprovativo de pagamento das taxas\\n• Formulário de matrícula preenchido\\n\\n**🎯 Passos para Matricular:**\\n1. Consulte o edital atual no site da UCM\\n2. Prepare toda a documentação necessária\\n3. Dirija-se à secretaria no prazo estabelecido\\n4. Efetue o pagamento das taxas\\n5. Receba o cartão de estudante",
+        "contactos": "**📞 Contactos para Matrícula:**\\n• Telefone: (+258) 23 324 809\\n• Email: academico@ucm.ac.mz\\n• Website: www.ucm.ac.mz\\n\\n**⏰ Importante:** Os prazos devem ser rigorosamente cumpridos."
+      }
+    },
+  
+  "configuracoes": {
+    "cache": {
+      "tamanho_maximo": 100,
+      "ttl": 300,
+      "ttl_fallback": 3600
+    },
+    "limites": {
+      "score_minimo_cache": 60,
+      "score_minimo_faq": 40,
+      "tamanho_maximo_resposta": 350
+    }
+  }
+
+}
+
+

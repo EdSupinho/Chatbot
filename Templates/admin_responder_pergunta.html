@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Responder Pergunta - Admin UCM{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>💬 Responder Pergunta</h2>
+                <a href="{{ url_for('admin_perguntas_nao_respondidas') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Voltar às Perguntas
+                </a>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <!-- Pergunta Original -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-question-circle"></i> Pergunta do Usuário
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="lead">{{ pergunta.pergunta }}</p>
+                            
+                            <div class="row text-muted">
+                                <div class="col-md-6">
+                                    <small>
+                                        <i class="fas fa-calendar"></i> 
+                                        <strong>Criada em:</strong> {{ pergunta.criado_em.strftime('%d/%m/%Y %H:%M') }}
+                                    </small>
+                                </div>
+                                <div class="col-md-6">
+                                    <small>
+                                        <i class="fas fa-info-circle"></i> 
+                                        <strong>Tentativas:</strong> {{ pergunta.tentativas_resposta }}
+                                    </small>
+                                </div>
+                            </div>
+
+                            {% if pergunta.contexto %}
+                            <div class="mt-3">
+                                <h6>Contexto:</h6>
+                                <div class="bg-light p-3 rounded">
+                                    <small>{{ pergunta.contexto }}</small>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Formulário de Resposta -->
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-reply"></i> Sua Resposta
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="POST">
+                                <div class="form-group">
+                                    <label for="resposta_admin">
+                                        <strong>Resposta:</strong>
+                                    </label>
+                                    <textarea 
+                                        class="form-control" 
+                                        id="resposta_admin" 
+                                        name="resposta_admin" 
+                                        rows="6" 
+                                        placeholder="Digite uma resposta clara e útil para o usuário..."
+                                        required></textarea>
+                                    <small class="form-text text-muted">
+                                        Esta resposta será salva e pode ser usada para criar uma nova FAQ.
+                                    </small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>
+                                        <strong>Ação:</strong>
+                                    </label>
+                                    <div class="btn-group btn-group-toggle w-100" data-toggle="buttons">
+                                        <label class="btn btn-outline-success active">
+                                            <input type="radio" name="acao" value="responder" checked> 
+                                            <i class="fas fa-check"></i> Responder
+                                        </label>
+                                        <label class="btn btn-outline-secondary">
+                                            <input type="radio" name="acao" value="arquivar"> 
+                                            <i class="fas fa-archive"></i> Arquivar
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-paper-plane"></i> Enviar Resposta
+                                    </button>
+                                    <a href="{{ url_for('admin_perguntas_nao_respondidas') }}" 
+                                       class="btn btn-outline-secondary btn-lg ml-2">
+                                        Cancelar
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <!-- Painel de Ações Rápidas -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h6 class="mb-0">
+                                <i class="fas fa-lightning-bolt"></i> Ações Rápidas
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-primary btn-sm" onclick="criarFAQ()">
+                                    <i class="fas fa-plus"></i> Criar Nova FAQ
+                                </button>
+                                <button class="btn btn-outline-warning btn-sm" onclick="marcarUrgente()">
+                                    <i class="fas fa-exclamation-triangle"></i> Marcar Urgente
+                                </button>
+                                <button class="btn btn-outline-info btn-sm" onclick="verHistorico()">
+                                    <i class="fas fa-history"></i> Ver Histórico
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sugestões de Resposta -->
+                    <div class="card">
+                        <div class="card-header bg-warning text-dark">
+                            <h6 class="mb-0">
+                                <i class="fas fa-lightbulb"></i> Sugestões
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted">
+                                <strong>Dicas para uma boa resposta:</strong>
+                            </p>
+                            <ul class="small text-muted">
+                                <li>Seja claro e direto</li>
+                                <li>Inclua links úteis quando possível</li>
+                                <li>Mencione contatos relevantes</li>
+                                <li>Se for uma FAQ comum, considere criar uma nova entrada</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function criarFAQ() {
+    const pergunta = `{{ pergunta.pergunta|replace("'", "\\'")|replace('"', '\\"') }}`;
+    const resposta = document.getElementById('resposta_admin').value;
+    
+    if (!resposta.trim()) {
+        alert('Digite uma resposta antes de criar a FAQ');
+        return;
+    }
+    
+    if (confirm('Deseja criar uma nova FAQ com esta pergunta e resposta?')) {
+        // Aqui você pode implementar a criação automática da FAQ
+        // ou redirecionar para o formulário de criação
+        window.location.href = `{{ url_for('admin') }}?criar_faq=1&pergunta=${encodeURIComponent(pergunta)}&resposta=${encodeURIComponent(resposta)}`;
+    }
+}
+
+function marcarUrgente() {
+    alert('Funcionalidade de marcação urgente será implementada em breve.');
+}
+
+function verHistorico() {
+    alert('Funcionalidade de histórico será implementada em breve.');
+}
+
+// Auto-resize do textarea
+document.getElementById('resposta_admin').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = (this.scrollHeight) + 'px';
+});
+</script>
+{% endblock %}

@@ -1,0 +1,582 @@
+{% extends 'base.html' %}
+{% block title %}Detecção de Repetições - Admin UCM{% endblock %}
+
+{% block head_extra %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+  :root {
+    --primary: #667eea;
+    --secondary: #764ba2;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --dark: #1f2937;
+    --light: #f8fafc;
+    --white: #ffffff;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+  }
+
+  body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  .header {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .header h1 {
+    color: var(--gray-800);
+    margin-bottom: 8px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .header p {
+    color: var(--gray-600);
+    margin: 0;
+  }
+
+  .stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    color: var(--gray-600);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .section {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--gray-100);
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gray-800);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-count {
+    background: var(--primary);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .similar-group {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: all 0.2s ease;
+  }
+
+  .similar-group:hover {
+    background: #fef1f1;
+    border-color: #fca5a5;
+    transform: translateY(-1px);
+  }
+
+  .group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .group-title {
+    font-weight: 600;
+    color: #dc2626;
+    font-size: 16px;
+  }
+
+  .group-count {
+    background: #dc2626;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .faq-item {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .faq-item.main {
+    border-color: #10b981;
+    background: #f0fdf4;
+  }
+
+  .faq-item.main::before {
+    content: "PRINCIPAL";
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    background: #10b981;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .faq-question {
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .faq-answer {
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .faq-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .faq-tag {
+    background: #e5e7eb;
+    color: #374151;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+  }
+
+  .faq-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #9ca3af;
+  }
+
+  .faq-score {
+    font-weight: 600;
+    color: #dc2626;
+  }
+
+  .tag-item {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+  }
+
+  .tag-item:hover {
+    background: #fef2c7;
+    border-color: #fbbf24;
+    transform: translateY(-1px);
+  }
+
+  .tag-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .tag-name {
+    font-weight: 600;
+    color: #92400e;
+    font-size: 16px;
+  }
+
+  .tag-count {
+    background: #f59e0b;
+    color: var(--white);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .tag-faqs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+
+  .tag-faq {
+    background: var(--white);
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .tag-faq-id {
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 4px;
+  }
+
+  .tag-faq-question {
+    color: var(--gray-600);
+    line-height: 1.4;
+  }
+
+  .loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray-500);
+  }
+
+  .loading i {
+    font-size: 24px;
+    animation: spin 1s linear infinite;
+    margin-right: 12px;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .no-data {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray-500);
+  }
+
+  .no-data i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    color: var(--gray-300);
+  }
+
+  .no-data h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--gray-600);
+  }
+
+  .no-data p {
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .refresh-btn {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .refresh-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-1px);
+  }
+
+  .refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  @media (max-width: 768px) {
+    .main-container {
+      padding: 16px;
+    }
+
+    .stats-container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-header {
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .tag-faqs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="main-container">
+  <!-- Header -->
+  <div class="header">
+    <h1><i class="fas fa-search-plus"></i> Detecção de Repetições</h1>
+    <p>Identifique FAQs similares e tags duplicadas para otimizar o conteúdo do chatbot.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-container">
+    <div class="stat-card">
+      <div class="stat-number" id="totalFaqs">-</div>
+      <div class="stat-label">Total FAQs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="similarGroups">-</div>
+      <div class="stat-label">Grupos Similares</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="duplicateTags">-</div>
+      <div class="stat-label">Tags Duplicadas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number" id="totalSimilar">-</div>
+      <div class="stat-label">FAQs Similares</div>
+    </div>
+  </div>
+
+  <!-- Similar FAQs Section -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">
+        <i class="fas fa-copy"></i> FAQs Similares
+        <div class="section-count" id="similarCount">0</div>
+      </div>
+      <button class="refresh-btn" onclick="loadData()" id="refreshBtn">
+        <i class="fas fa-sync-alt"></i> Atualizar
+      </button>
+    </div>
+    
+    <div id="similarFaqsContainer">
+      <div class="loading" id="similarLoading">
+        <i class="fas fa-spinner"></i> Carregando FAQs similares...
+      </div>
+    </div>
+  </div>
+
+  <!-- Duplicate Tags Section -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">
+        <i class="fas fa-tags"></i> Tags Duplicadas
+        <div class="section-count" id="tagsCount">0</div>
+      </div>
+    </div>
+    
+    <div id="duplicateTagsContainer">
+      <div class="loading" id="tagsLoading">
+        <i class="fas fa-spinner"></i> Carregando tags duplicadas...
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Load data on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    loadData();
+  });
+
+  async function loadData() {
+    const refreshBtn = document.getElementById('refreshBtn');
+    const similarLoading = document.getElementById('similarLoading');
+    const tagsLoading = document.getElementById('tagsLoading');
+    
+    // Disable refresh button and show loading
+    refreshBtn.disabled = true;
+    refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Carregando...';
+    
+    similarLoading.style.display = 'block';
+    tagsLoading.style.display = 'block';
+
+    try {
+      const response = await fetch('/api/admin/detection');
+      const data = await response.json();
+
+      if (data.error) {
+        console.error('Erro ao carregar dados:', data.error);
+        alert('Erro ao carregar dados: ' + data.error);
+        return;
+      }
+
+      // Update stats
+      document.getElementById('totalFaqs').textContent = data.total_faqs;
+      document.getElementById('similarGroups').textContent = data.total_similar_groups;
+      document.getElementById('duplicateTags').textContent = data.total_duplicate_tags;
+      document.getElementById('totalSimilar').textContent = data.similar_faqs.reduce((sum, group) => sum + group.count, 0);
+
+      // Display similar FAQs
+      displaySimilarFaqs(data.similar_faqs);
+      
+      // Display duplicate tags
+      displayDuplicateTags(data.duplicate_tags);
+
+    } catch (error) {
+      console.error('Erro ao carregar dados:', error);
+      alert('Erro ao conectar com o servidor');
+    } finally {
+      // Re-enable refresh button
+      refreshBtn.disabled = false;
+      refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Atualizar';
+      
+      similarLoading.style.display = 'none';
+      tagsLoading.style.display = 'none';
+    }
+  }
+
+  function displaySimilarFaqs(similarFaqs) {
+    const container = document.getElementById('similarFaqsContainer');
+    const countElement = document.getElementById('similarCount');
+    
+    countElement.textContent = similarFaqs.length;
+    
+    if (similarFaqs.length === 0) {
+      container.innerHTML = `
+        <div class="no-data">
+          <i class="fas fa-check-circle"></i>
+          <h3>Nenhuma FAQ similar encontrada</h3>
+          <p>Ótimo! Não há FAQs muito similares no sistema.</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = similarFaqs.map(group => `
+      <div class="similar-group">
+        <div class="group-header">
+          <div class="group-title">Grupo de FAQs Similares</div>
+          <div class="group-count">${group.count} FAQs</div>
+        </div>
+        <div class="faqs-list">
+          ${group.faqs.map(faq => `
+            <div class="faq-item ${faq.score === 100 ? 'main' : ''}">
+              <div class="faq-question">${faq.pergunta}</div>
+              <div class="faq-answer">${faq.resposta}</div>
+              ${faq.tags ? `
+                <div class="faq-tags">
+                  ${faq.tags.split(',').map(tag => `<span class="faq-tag">${tag.trim()}</span>`).join('')}
+                </div>
+              ` : ''}
+              <div class="faq-meta">
+                <span>ID: ${faq.id}</span>
+                <span class="faq-score">${faq.score}% similar</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function displayDuplicateTags(duplicateTags) {
+    const container = document.getElementById('duplicateTagsContainer');
+    const countElement = document.getElementById('tagsCount');
+    
+    countElement.textContent = duplicateTags.length;
+    
+    if (duplicateTags.length === 0) {
+      container.innerHTML = `
+        <div class="no-data">
+          <i class="fas fa-check-circle"></i>
+          <h3>Nenhuma tag duplicada encontrada</h3>
+          <p>Ótimo! Todas as tags são únicas no sistema.</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = duplicateTags.map(tagData => `
+      <div class="tag-item">
+        <div class="tag-header">
+          <div class="tag-name">${tagData.tag}</div>
+          <div class="tag-count">${tagData.count} FAQs</div>
+        </div>
+        <div class="tag-faqs">
+          ${tagData.faqs.map(faq => `
+            <div class="tag-faq">
+              <div class="tag-faq-id">FAQ #${faq.id}</div>
+              <div class="tag-faq-question">${faq.pergunta}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+</script>
+{% endblock %}

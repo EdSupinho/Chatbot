@@ -1,0 +1,1603 @@
+{% extends 'base.html' %}
+{% block title %}Central Acadêmica - UCM{% endblock %}
+{% block head_extra %}
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <style>
+    
+    :root {
+      --primary: #2563eb;
+      --primary-solid: #2563eb;
+      --primary-light: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --secondary: #64748b;
+      --accent: #0ea5e9;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --info: #0284c7;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      
+      /* Shadows */
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+      --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+      
+      --bg-gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #0ea5e9 100%);
+      --bg-gradient-dark: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #1d4ed8 100%);
+      
+      --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 30%, #0ea5e9 70%, #06b6d4 100%);
+      min-height: 100vh;
+      display: block;
+      padding: 20px 12px;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+      transition: var(--transition-slow);
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(14, 165, 233, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 60% 60%, rgba(37, 99, 235, 0.04) 0%, transparent 50%);
+      animation: float 25s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes float {
+      0%, 100% { 
+        transform: translateY(0px) rotate(0deg) scale(1); 
+        opacity: 1;
+      }
+      25% { 
+        transform: translateY(-30px) rotate(2deg) scale(1.05); 
+        opacity: 0.8;
+      }
+      50% { 
+        transform: translateY(-15px) rotate(-1deg) scale(0.95); 
+        opacity: 0.9;
+      }
+      75% { 
+        transform: translateY(-25px) rotate(1deg) scale(1.02); 
+        opacity: 0.85;
+      }
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 800px;
+      min-height: 75vh;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      border-radius: 24px;
+      box-shadow: 0 16px 48px rgba(37, 99, 235, 0.3), 0 8px 24px rgba(14, 165, 233, 0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      border: 3px solid rgba(255, 255, 255, 0.4);
+      animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      margin: 0 auto;
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+    }
+    
+    .chat-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+      z-index: 1;
+    }
+    
+    .chat-container > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+    }
+
+    .chat-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #2563eb;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ucm-logo {
+      width: 48px;
+      height: 48px;
+      background: #ffffff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      font-size: 18px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(30, 64, 175, 0.2);
+      transition: var(--transition-normal);
+    }
+
+    .ucm-logo:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+      letter-spacing: -0.025em;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-radius: 20px;
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes pulse {
+      0%, 100% { 
+        opacity: 1; 
+        transform: scale(1);
+      }
+      50% { 
+        opacity: 0.7; 
+        transform: scale(1.2);
+      }
+    }
+
+
+    .admin-btn {
+      padding: 12px 20px;
+      background: #ffffff;
+      border: 2px solid #2563eb;
+      border-radius: 12px;
+      color: #2563eb;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition-normal);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+    }
+    
+    .admin-btn:hover {
+      background: #2563eb;
+      color: white;
+      border-color: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.3);
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      gap: 20px;
+      scroll-behavior: smooth;
+      position: relative;
+      border-radius: 0 0 24px 24px;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: var(--gray-300);
+      border-radius: 20px;
+      transition: var(--transition-fast);
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb:hover {
+      background: var(--gray-400);
+    }
+
+    .message {
+      max-width: 85%;
+      word-wrap: break-word;
+      animation: messageSlide 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    @keyframes messageSlide {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .message.user {
+      align-self: flex-end;
+    }
+
+    .message.bot {
+      align-self: flex-start;
+    }
+
+    .message-content {
+      padding: 18px 24px;
+      border-radius: 24px;
+      line-height: 1.6;
+      font-size: 15px;
+      position: relative;
+      transition: var(--transition-normal);
+    }
+
+    .message.user .message-content {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: white;
+      border-bottom-right-radius: 8px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .message.user .message-content:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .message.bot .message-content {
+      background: rgba(255, 255, 255, 0.95);
+      color: #1e293b;
+      border-bottom-left-radius: 8px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+      border: 2px solid rgba(37, 99, 235, 0.2);
+    }
+
+    .message.bot .message-content:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.2);
+    }
+
+    .message-time {
+      font-size: 12px;
+      opacity: 0.6;
+      margin-top: 8px;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .message.bot .message-time {
+      text-align: left;
+    }
+
+    /* Estilos para sugestões similares */
+    .sugestoes-container {
+      max-width: 90% !important;
+    }
+
+    .sugestoes-header {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(59, 130, 246, 0.15));
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 12px 12px 0 0;
+      font-size: 14px;
+      border-bottom: 2px solid rgba(37, 99, 235, 0.3);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+    }
+
+    .sugestoes-header i {
+      margin-right: 8px;
+    }
+
+    .sugestoes-list {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+      border-left: 2px solid rgba(37, 99, 235, 0.3);
+      border-right: 2px solid rgba(37, 99, 235, 0.3);
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1);
+    }
+
+    .sugestao-item {
+      padding: 16px;
+      border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #1e293b;
+      font-weight: 500;
+    }
+
+    .sugestao-item:last-child {
+      border-bottom: none;
+    }
+
+    .sugestao-item:hover {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(59, 130, 246, 0.05));
+      transform: translateX(4px);
+      color: #1e40af;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+    }
+
+    .sugestao-pergunta {
+      font-weight: 600;
+      color: #92400e;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .sugestao-resposta {
+      color: #a16207;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .sugestao-score {
+      text-align: right;
+    }
+
+    .sugestoes-footer {
+      background: #fef3c7;
+      padding: 12px 16px;
+      border-radius: 0 0 12px 12px;
+      border-top: 1px solid #fde68a;
+      text-align: center;
+    }
+
+
+
+    .typing-indicator {
+      align-self: flex-start;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--white);
+      border-radius: 20px;
+      border-bottom-left-radius: 6px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-200);
+      animation: messageSlide 0.4s ease-out;
+    }
+
+    .typing-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gray-400);
+      border-radius: 50%;
+      animation: bounce 1.4s ease-in-out infinite both;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% {
+        transform: scale(0);
+      } 40% {
+        transform: scale(1);
+      }
+    }
+
+    .typing-text {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .chat-input {
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+      border-top: 2px solid rgba(37, 99, 235, 0.2);
+      position: relative;
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 0 0 24px 24px;
+    }
+
+    .chat-input::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary);
+      opacity: 0.1;
+    }
+
+    .input-container {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.9));
+      border-radius: 28px;
+      padding: 12px;
+      transition: var(--transition-normal);
+      border: 2px solid rgba(37, 99, 235, 0.3);
+      position: relative;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.15);
+    }
+
+    .input-container:focus-within {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.2), 0 12px 40px rgba(37, 99, 235, 0.2);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.95));
+    }
+
+    .message-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 16px 20px;
+      font-size: 16px;
+      outline: none;
+      resize: none;
+      font-family: inherit;
+      color: #1e293b;
+      line-height: 1.5;
+      max-height: 140px;
+      transition: var(--transition-fast);
+    }
+
+    .message-input::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .send-btn {
+      padding: 16px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border: none;
+      border-radius: 50%;
+      color: var(--white);
+      cursor: pointer;
+      transition: var(--transition-normal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 56px;
+      height: 56px;
+      font-size: 20px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .send-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transition: var(--transition-normal);
+      transform: translate(-50%, -50%);
+    }
+
+    .send-btn:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.5);
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    }
+
+    .send-btn:hover:not(:disabled)::before {
+      width: 100%;
+      height: 100%;
+    }
+
+    .send-btn:active:not(:disabled) {
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quick-action {
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(37, 99, 235, 0.3);
+      border-radius: 16px;
+      font-size: 13px;
+      color: #2563eb;
+      cursor: pointer;
+      transition: var(--transition-normal);
+      white-space: nowrap;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .quick-action::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: var(--transition-normal);
+    }
+
+    .quick-action:hover {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: white;
+      border-color: #2563eb;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+    }
+
+    .quick-action:hover::before {
+      left: 100%;
+    }
+
+    .quick-action:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Estilos para serviços externos */
+    .quick-action.external-service {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border: 1px solid #10b981;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quick-action.external-service::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: var(--transition-normal);
+    }
+
+    .quick-action.external-service:hover {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border-color: #059669;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    }
+
+    .quick-action.external-service:hover::before {
+      left: 100%;
+    }
+
+    .quick-action.external-service:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .welcome-message {
+      background: linear-gradient(135deg, var(--primary-solid), var(--secondary));
+      color: var(--white);
+      text-align: center;
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .welcome-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .welcome-subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px 8px;
+      }
+
+      .chat-container {
+        min-height: 90vh;
+        border-radius: 20px;
+      }
+
+      .chat-header {
+        padding: 1.5rem 1.5rem 1rem;
+      }
+
+      .header-title {
+        font-size: 18px;
+      }
+
+      .header-subtitle {
+        font-size: 12px;
+      }
+
+      .chat-messages {
+        padding: 1.5rem;
+        gap: 16px;
+      }
+
+      .chat-input {
+        padding: 1.5rem;
+      }
+
+      .quick-actions {
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .quick-action {
+        padding: 10px 16px;
+        font-size: 12px;
+      }
+
+      .input-container {
+        gap: 12px;
+        padding: 10px;
+      }
+
+      .message-input {
+        padding: 14px 16px;
+        font-size: 15px;
+      }
+
+      .send-btn {
+        min-width: 48px;
+        height: 48px;
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 5px;
+      }
+
+      .chat-container {
+        min-height: 95vh;
+        border-radius: 16px;
+      }
+
+      .chat-header {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .header-title {
+        font-size: 16px;
+      }
+
+      .chat-messages {
+        padding: 1rem;
+        gap: 12px;
+      }
+
+      .chat-input {
+        padding: 1rem;
+      }
+
+      .quick-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .quick-action {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+      }
+
+      .message {
+        max-width: 95%;
+      }
+
+      .message-content {
+        padding: 14px 18px;
+        font-size: 14px;
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -468px 0;
+      }
+      100% {
+        background-position: 468px 0;
+      }
+    }
+
+    .loading {
+      animation: shimmer 1.5s ease-in-out infinite;
+      background: linear-gradient(to right, #eff6ff 8%, #dbeafe 18%, #eff6ff 33%);
+      background-size: 800px 104px;
+    }
+  </style>
+  </style>
+{% endblock %}
+{% block content %}
+  <div class="d-flex justify-content-center align-items-start" style="min-height: calc(100vh - 40px);">
+  <div class="chat-container">
+    <div class="chat-header">
+      <div class="header-content">
+        <div class="ucm-logo">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="header-text">
+          <div class="header-title">Central De atendimento UCM</div>
+          <div class="header-subtitle">Assistente Virtual</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-indicator">
+          <div class="status-dot"></div>
+          Online
+        </div>
+        
+        <a href="/help" class="admin-btn">
+          <i class="fas fa-question-circle"></i>
+          Ajuda
+        </a>
+        <button class="admin-btn" onclick="sendEmailSummary()" title="Enviar resumo por email">
+          <i class="fas fa-envelope"></i>
+          Email
+        </button>
+        <a href="/admin/login" class="admin-btn">
+          <i class="fas fa-cog"></i>
+          Administrador
+        </a>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <!-- Mensagem de boas-vindas inicial -->
+      <div class="message bot" id="welcomeMessage">
+        <div class="welcome-message">
+          <div class="welcome-title">Bem-vindo à UCM! 🎓</div>
+          <div class="welcome-subtitle">🎓 Bem-vindo à Universidade Católica de Moçambique! Sou seu assistente virtual inteligente. Posso ajudar com informações sobre disciplinas, notas, login, propinas, horários e muito mais. Como posso ajudar você hoje?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="typing-indicator" id="typingIndicator">
+      <div class="typing-dots">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+      <div class="typing-text">Assistente está digitando...</div>
+    </div>
+
+    <div class="chat-input">
+        <div class="quick-actions" id="quickActions">
+        <div class="quick-action" onclick="sendQuickMessage('Como vejo às Disciplinas na plataforma de estudante da ucm?')">
+          📚 Disciplinas
+        </div>
+        <div class="quick-action" onclick="sendQuickMessage('Como vejo minhas notas no sistema?')">
+          📊 Notas
+        </div>
+        <div class="quick-action" onclick="sendQuickMessage('Estou a ter Problemas de login')">
+          🔑 Login
+        </div>
+        <div class="quick-action" onclick="sendQuickMessage('Quais os Horários das aulas na faculdade UCM?')">
+          ⏰ Horários
+        </div>
+        <div class="quick-action" onclick="sendQuickMessage('Quero as Informações sobre propinas da faculdade')">
+          💰 Propinas
+        </div>
+        <div class="quick-action" onclick="sendQuickMessage('Localização da UCM')">
+          📍 Localização
+        </div>
+        <div class="quick-action" onclick="showHelp()">
+          ❓ Ajuda
+        </div>
+        <div class="quick-action" onclick="showManual()">
+          📖 Manual
+        </div>       
+        
+        
+        <div class="quick-action external-service" onclick="sendQuickMessage('Links das redes sociais da UCM')">
+          🌐 Redes Sociais
+        </div>
+      </div>
+      <div class="input-container">
+        <textarea 
+          id="messageInput" 
+          class="message-input" 
+          placeholder="Digite sua pergunta aqui..."
+          rows="1"
+        ></textarea>
+        <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+{% endblock %}
+{% block scripts %}
+  <script>
+    let messagesContainer, messageInput, typingIndicator, sendBtn, quickActions;
+    
+    function initializeElements() {
+      messagesContainer = document.getElementById('chatMessages');
+      messageInput = document.getElementById('messageInput');
+      typingIndicator = document.getElementById('typingIndicator');
+      sendBtn = document.getElementById('sendBtn');
+      quickActions = document.getElementById('quickActions');
+      
+      console.log('Elementos inicializados:', {
+        messagesContainer: !!messagesContainer,
+        messageInput: !!messageInput,
+        typingIndicator: !!typingIndicator,
+        sendBtn: !!sendBtn,
+        quickActions: !!quickActions
+      });
+      
+      if (!messagesContainer) {
+        console.error('Elemento chatMessages não encontrado no DOM');
+      }
+      if (!messageInput) {
+        console.error('Elemento messageInput não encontrado no DOM');
+      }
+    }
+    const sessionId = Math.random().toString(36).substring(7);
+
+
+   
+
+    function addMessage(text, isUser = false, isWelcome = false) {
+      if (!messagesContainer) {
+        console.error('messagesContainer não encontrado na função addMessage');
+        return;
+      }
+      
+      const msgDiv = document.createElement('div');
+      msgDiv.classList.add('message', isUser ? 'user' : 'bot');
+      
+      if (isWelcome) {
+        msgDiv.innerHTML = `
+          <div class="welcome-message">
+            <div class="welcome-title">Bem-vindo à UCM! 🎓</div>
+            <div class="welcome-subtitle">${text}</div>
+          </div>
+        `;
+      } else {
+        msgDiv.innerHTML = `
+          <div class="message-content">${text}</div>
+          <div class="message-time">${getCurrentTime()}</div>
+        `;
+      }
+      
+      messagesContainer.appendChild(msgDiv);
+      
+      setTimeout(() => {
+        messagesContainer.scrollTo({
+          top: messagesContainer.scrollHeight,
+          behavior: 'smooth'
+        });
+      }, 100);
+      
+      if (isUser && quickActions.style.display !== 'none') {
+        setTimeout(() => {
+          quickActions.style.transition = 'opacity 0.3s ease';
+          quickActions.style.opacity = '0';
+          setTimeout(() => {
+            quickActions.style.display = 'none';
+          }, 300);
+        }, 500);
+      }
+    }
+
+    function setupEventListeners() {
+      if (messageInput) {
+        messageInput.addEventListener('input', function() {
+          this.style.height = 'auto';
+          this.style.height = Math.min(this.scrollHeight, 140) + 'px';
+        });
+        
+        messageInput.addEventListener("keypress", function (e) {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+          }
+        });
+      }
+    }
+
+    function getCurrentTime() {
+      return new Date().toLocaleTimeString('pt-BR', { 
+        hour: '2-digit', 
+        minute: '2-digit' 
+      });
+    }
+
+    function addSugestoesSimilares(sugestoes) {
+      const sugestoesDiv = document.createElement('div');
+      sugestoesDiv.className = 'message bot sugestoes-container';
+      
+      let sugestoesHTML = `
+        <div class="sugestoes-header">
+          <i class="fas fa-lightbulb"></i>
+          <strong>Perguntas relacionadas que podem ajudar:</strong>
+        </div>
+        <div class="sugestoes-list">
+      `;
+      
+      sugestoes.forEach((sugestao, index) => {
+        sugestoesHTML += `
+          <div class="sugestao-item" onclick="sendQuickMessage('${sugestao.pergunta.replace(/'/g, "\\'")}')">
+            <div class="sugestao-pergunta">${sugestao.pergunta}</div>
+            <div class="sugestao-resposta">${sugestao.resposta_curta}</div>
+            <div class="sugestao-score">
+              <small>Relevância: ${Math.round(sugestao.score)}%</small>
+            </div>
+          </div>
+        `;
+      });
+      
+      sugestoesHTML += `
+        </div>
+        <div class="sugestoes-footer">
+          <small>
+            <i class="fas fa-info-circle"></i>
+            Clique em uma pergunta para fazer a pergunta completa
+          </small>
+        </div>
+      `;
+      
+      sugestoesDiv.innerHTML = sugestoesHTML;
+      messagesContainer.appendChild(sugestoesDiv);
+      
+      setTimeout(() => {
+        messagesContainer.scrollTo({
+          top: messagesContainer.scrollHeight,
+          behavior: 'smooth'
+        });
+      }, 100);
+    }
+
+
+
+    function toggleTyping(show) {
+      typingIndicator.style.display = show ? 'flex' : 'none';
+      if (show) {
+        messagesContainer.scrollTo({
+          top: messagesContainer.scrollHeight,
+          behavior: 'smooth'
+        });
+      }
+    }
+
+    function setLoading(loading) {
+      sendBtn.disabled = loading;
+      if (loading) {
+        sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        sendBtn.style.transform = 'scale(0.95)';
+      } else {
+        sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+        sendBtn.style.transform = 'scale(1)';
+      }
+    }
+
+    function sendMessage() {
+      const message = messageInput.value.trim();
+      if (!message) return;
+
+      addMessage(message, true);
+      messageInput.value = '';
+      messageInput.style.height = 'auto';
+      
+      toggleTyping(true);
+      setLoading(true);
+
+      fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: message, session_id: sessionId })
+      })
+      .then(res => res.json())
+      .then(data => {
+        toggleTyping(false);
+        setLoading(false);
+        
+        if (data.response) {
+          setTimeout(() => {
+            addMessage(data.response, false);
+            
+            if (data.fallback && data.sugestoes_similares && data.sugestoes_similares.length > 0) {
+              setTimeout(() => {
+                addSugestoesSimilares(data.sugestoes_similares);
+              }, 500);
+            }
+            
+            if (data.show_feedback) {
+              setTimeout(() => {
+                addFeedbackButtons(data.faq_id);
+              }, 1000);
+            }
+            
+            if (data.needs_reformulation) {
+              setTimeout(() => {
+                quickActions.style.display = 'flex';
+                quickActions.style.opacity = '1';
+                quickActions.style.transition = 'opacity 0.3s ease';
+              }, 1000);
+            }
+          }, 300);
+        } else {
+          addMessage('⚠️ Erro: ' + (data.error || 'Resposta inválida.'), false);
+        }
+      })
+      .catch(() => {
+        toggleTyping(false);
+        setLoading(false);
+        addMessage('⚠️ Erro ao conectar com o servidor. Tente novamente.', false);
+      });
+    }
+
+    function sendQuickMessage(message) {
+      messageInput.value = message;
+      messageInput.style.height = 'auto';
+      messageInput.style.height = Math.min(messageInput.scrollHeight, 140) + 'px';
+      sendMessage();
+    }
+
+
+
+
+    function openSocialMedia() {
+      sendQuickMessage('Links das redes sociais da UCM');
+    }
+
+    function sendEmailSummary() {
+      const userEmail = prompt('Digite seu email para receber o resumo da conversa:');
+      if (userEmail && userEmail.includes('@')) {
+        const chatSummary = generateChatSummary();
+        sendEmailRequest(userEmail, chatSummary);
+      } else if (userEmail) {
+        alert('Por favor, digite um email válido.');
+      }
+    }
+
+    function generateChatSummary() {
+      const messages = document.querySelectorAll('.message');
+      let summary = 'Resumo da Conversa - UCM\n\n';
+      
+      messages.forEach((msg, index) => {
+        const isBot = msg.classList.contains('bot');
+        const content = msg.querySelector('.message-content').textContent;
+        const prefix = isBot ? 'Assistente: ' : 'Usuário: ';
+        summary += `${prefix}${content}\n\n`;
+      });
+      
+      return summary;
+    }
+
+    function sendEmailRequest(email, summary) {
+      fetch('/api/external/email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: email,
+          summary: summary
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          addMessage('✅ Resumo da conversa enviado para seu email!', false);
+        } else {
+          addMessage('❌ Erro ao enviar email. Tente novamente.', false);
+        }
+      })
+      .catch(() => {
+        addMessage('❌ Erro ao conectar com o servidor.', false);
+      });
+    }
+
+    function detectExternalServices(message) {
+      const externalKeywords = [
+        'calendário', 'calendario', 'eventos', 'datas', 'próximos',
+        'clima', 'tempo', 'temperatura', 'chuva',
+        'notícias', 'noticias', 'novidades', 'últimas',
+        'facebook', 'instagram', 'twitter', 'linkedin', 'youtube', 'redes sociais',
+        'email', 'enviar', 'resumo', 'conversa'
+      ];
+      
+      return externalKeywords.some(keyword => 
+        message.toLowerCase().includes(keyword)
+      );
+    }
+
+    function showHelp() {
+      const helpMessage = `
+        <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 16px; margin-bottom: 16px;">
+          <h3 style="margin: 0 0 12px 0; font-size: 18px;">🆘 Como usar o Assistente UCM</h3>
+          <div style="font-size: 14px; line-height: 1.6;">
+            <p><strong>📝 Como fazer perguntas:</strong></p>
+            <ul style="margin: 8px 0; padding-left: 20px;">
+              <li>Seja específico: "Como vejo minhas notas de Matemática?"</li>
+              <li>Use palavras-chave: "login", "disciplinas", "horários"</li>
+              <li>Pergunte sobre: cursos, matrícula, propinas, localização</li>
+            </ul>
+            
+            <p><strong>🎯 Dicas para melhores respostas:</strong></p>
+            <ul style="margin: 8px 0; padding-left: 20px;">
+              <li>Use os botões rápidos abaixo</li>
+              <li>Seja claro e objetivo</li>
+              <li>Mencione o curso ou faculdade quando relevante</li>
+            </ul>
+            
+            <p><strong>📞 Precisa de mais ajuda?</strong></p>
+            <p style="margin: 8px 0;">Telefone: (+258) 23 324 809<br>
+            Email: info@ucm.ac.mz<br>
+            Website: www.ucm.ac.mz</p>
+          </div>
+        </div>
+      `;
+      addMessage(helpMessage, false);
+    }
+
+    function showManual() {
+      const manualMessage = `
+        <div style="background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-bottom: 16px;">
+          <h3 style="margin: 0 0 16px 0; color: #1e293b; font-size: 20px;">📖 Manual do Usuário - Assistente UCM</h3>
+          
+          <div style="font-size: 14px; line-height: 1.6; color: #475569;">
+            <div style="margin-bottom: 20px;">
+              <h4 style="color: #667eea; margin: 0 0 8px 0; font-size: 16px;">🎓 Sobre o Assistente</h4>
+              <p>O Assistente Virtual da UCM é um sistema inteligente que responde perguntas sobre:</p>
+              <ul style="margin: 8px 0; padding-left: 20px;">
+                <li>Disciplinas e cursos</li>
+                <li>Notas e avaliações</li>
+                <li>Horários e calendário</li>
+                <li>Propinas e pagamentos</li>
+                <li>Localização e contatos</li>
+                <li>Problemas técnicos</li>
+              </ul>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+              <h4 style="color: #667eea; margin: 0 0 8px 0; font-size: 16px;">💡 Como usar</h4>
+              <ol style="margin: 8px 0; padding-left: 20px;">
+                <li><strong>Digite sua pergunta</strong> na caixa de texto</li>
+                <li><strong>Use os botões rápidos</strong> para perguntas comuns</li>
+                <li><strong>Seja específico</strong> para respostas mais precisas</li>
+                <li><strong>Clique nas sugestões</strong> quando aparecerem</li>
+              </ol>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+              <h4 style="color: #667eea; margin: 0 0 8px 0; font-size: 16px;">🔍 Exemplos de perguntas</h4>
+              <div style="background: #e2e8f0; padding: 12px; border-radius: 8px; margin: 8px 0;">
+                <p style="margin: 0 0 8px 0;"><strong>Disciplinas:</strong></p>
+                <p style="margin: 0 0 4px 0; font-style: italic;">• "Como acesso às disciplinas?"</p>
+                <p style="margin: 0 0 4px 0; font-style: italic;">• "Quais disciplinas tenho este semestre?"</p>
+                
+                <p style="margin: 8px 0 8px 0;"><strong>Notas:</strong></p>
+                <p style="margin: 0 0 4px 0; font-style: italic;">• "Como vejo minhas notas?"</p>
+                <p style="margin: 0 0 4px 0; font-style: italic;">• "Quando saem as notas de Matemática?"</p>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+              <h4 style="color: #667eea; margin: 0 0 8px 0; font-size: 16px;">⚡ Recursos especiais</h4>
+              <ul style="margin: 8px 0; padding-left: 20px;">
+                <li><strong>Respostas inteligentes:</strong> O assistente aprende e melhora</li>
+                <li><strong>Sugestões automáticas:</strong> Perguntas relacionadas aparecem</li>
+                <li><strong>Confirmação:</strong> Para perguntas ambíguas, o assistente pede confirmação</li>
+                <li><strong>Feedback:</strong> Avalie as respostas para melhorar o sistema</li>
+              </ul>
+            </div>
+
+            <div style="background: #fef3c7; border: 1px solid #fde68a; border-radius: 8px; padding: 12px; margin: 16px 0;">
+              <p style="margin: 0; color: #92400e; font-size: 13px;">
+                <strong>💡 Dica:</strong> Se não encontrar a resposta que procura, tente reformular a pergunta ou use palavras-chave diferentes.
+              </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+              <p style="margin: 0; color: #64748b; font-size: 12px;">
+                <strong>📞 Suporte:</strong> (+258) 23 324 809 | <strong>📧 Email:</strong> info@ucm.ac.mz | <strong>🌐 Web:</strong> www.ucm.ac.mz
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+      addMessage(manualMessage, false);
+    }
+
+    function addFeedbackButtons(faqId) {
+      if (!messagesContainer) {
+        console.error('messagesContainer não encontrado');
+        return;
+      }
+      
+      const feedbackDiv = document.createElement('div');
+      feedbackDiv.className = 'message bot';
+      feedbackDiv.innerHTML = `
+        <div style="background: #f0f9ff; border: 1px solid #0ea5e9; border-radius: 12px; padding: 16px; margin-top: 8px;">
+          <p style="margin: 0 0 12px 0; color: #0369a1; font-size: 14px; font-weight: 600;">
+            <i class="fas fa-thumbs-up"></i> Esta resposta foi útil?
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button onclick="sendFeedback('positive', ${faqId || 'null'})" style="
+              background: #10b981; color: white; border: none; padding: 8px 16px; 
+              border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+              transition: all 0.2s ease; display: flex; align-items: center; gap: 6px;
+            " onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+              <i class="fas fa-thumbs-up"></i> Sim
+            </button>
+            <button onclick="sendFeedback('negative', ${faqId || 'null'})" style="
+              background: #ef4444; color: white; border: none; padding: 8px 16px; 
+              border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+              transition: all 0.2s ease; display: flex; align-items: center; gap: 6px;
+            " onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+              <i class="fas fa-thumbs-down"></i> Não
+            </button>
+            <button onclick="sendFeedback('neutral', ${faqId || 'null'})" style="
+              background: #6b7280; color: white; border: none; padding: 8px 16px; 
+              border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+              transition: all 0.2s ease; display: flex; align-items: center; gap: 6px;
+            " onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
+              <i class="fas fa-minus"></i> Neutro
+            </button>
+          </div>
+          <div style="margin-top: 8px; font-size: 12px; color: #64748b;">
+            <i class="fas fa-info-circle"></i> Seu feedback ajuda o assistente a aprender e melhorar
+          </div>
+        </div>
+      `;
+      messagesContainer.appendChild(feedbackDiv);
+      
+      setTimeout(() => {
+        messagesContainer.scrollTo({
+          top: messagesContainer.scrollHeight,
+          behavior: 'smooth'
+        });
+      }, 100);
+    }
+
+    function sendFeedback(type, faqId) {
+      if (!messagesContainer) {
+        console.error('messagesContainer não encontrado');
+        return;
+      }
+      
+      const messages = document.querySelectorAll('.message');
+      let lastUserMessage = '';
+      let lastBotResponse = '';
+      
+      for (let i = messages.length - 1; i >= 0; i--) {
+        const message = messages[i];
+        if (message.classList.contains('user') && !lastUserMessage) {
+          const contentElement = message.querySelector('.message-content');
+          if (contentElement) {
+            lastUserMessage = contentElement.textContent || '';
+          }
+        }
+        if (message.classList.contains('bot') && !lastBotResponse) {
+          const contentElement = message.querySelector('.message-content');
+          if (contentElement) {
+            lastBotResponse = contentElement.textContent || '';
+          }
+        }
+        if (lastUserMessage && lastBotResponse) break;
+      }
+      
+      if (!lastUserMessage || !lastBotResponse) {
+        console.log('Dados de feedback incompletos, usando valores padrão');
+        lastUserMessage = lastUserMessage || 'Pergunta não encontrada';
+        lastBotResponse = lastBotResponse || 'Resposta não encontrada';
+      }
+      
+      console.log('Enviando feedback:', {
+        type: type,
+        faqId: faqId,
+        userMessage: lastUserMessage,
+        botResponse: lastBotResponse
+      });
+      
+      fetch('/api/feedback/collect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          user_query: lastUserMessage,
+          bot_response: lastBotResponse,
+          feedback_type: type,
+          feedback_reason: getFeedbackReason(type),
+          session_id: sessionId,
+          faq_used: faqId,
+          response_type: 'faq'
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          const confirmationDiv = document.createElement('div');
+          confirmationDiv.className = 'message bot';
+          
+          const feedbackMessages = {
+            'positive': {
+              bg: '#f0fdf4',
+              border: '#22c55e',
+              color: '#166534',
+              icon: 'fas fa-thumbs-up',
+              text: 'Obrigado! Seu feedback positivo ajuda o assistente a aprender.'
+            },
+            'negative': {
+              bg: '#fef2f2',
+              border: '#ef4444',
+              color: '#dc2626',
+              icon: 'fas fa-thumbs-down',
+              text: 'Obrigado pelo feedback. Vamos melhorar essa resposta.'
+            },
+            'neutral': {
+              bg: '#f9fafb',
+              border: '#6b7280',
+              color: '#374151',
+              icon: 'fas fa-minus',
+              text: 'Obrigado pelo feedback. Vamos trabalhar para melhorar.'
+            }
+          };
+          
+          const msg = feedbackMessages[type] || feedbackMessages['positive'];
+          
+          confirmationDiv.innerHTML = `
+            <div style="background: ${msg.bg}; border: 1px solid ${msg.border}; border-radius: 8px; padding: 12px; margin-top: 8px;">
+              <p style="margin: 0; color: ${msg.color}; font-size: 13px; font-weight: 600;">
+                <i class="${msg.icon}"></i> ${msg.text}
+              </p>
+            </div>
+          `;
+          if (messagesContainer) {
+            messagesContainer.appendChild(confirmationDiv);
+            
+            setTimeout(() => {
+              const learningDiv = document.createElement('div');
+              learningDiv.className = 'message bot';
+              learningDiv.innerHTML = `
+                <div style="background: #f0f9ff; border: 1px solid #0ea5e9; border-radius: 8px; padding: 12px; margin-top: 8px;">
+                  <p style="margin: 0; color: #0369a1; font-size: 13px; font-weight: 600;">
+                    <i class="fas fa-brain"></i> O assistente está aprendendo com seu feedback...
+                  </p>
+                </div>
+              `;
+              if (messagesContainer) {
+                messagesContainer.appendChild(learningDiv);
+              }
+            }, 1000);
+          }
+          
+          const feedbackButtons = document.querySelector('.message.bot:last-child');
+          if (feedbackButtons && feedbackButtons.innerHTML.includes('Esta resposta foi útil?')) {
+            feedbackButtons.remove();
+          }
+        }
+      })
+      .catch(() => {
+        console.log('Erro ao enviar feedback');
+      });
+    }
+    
+    function getFeedbackReason(type) {
+      const reasons = {
+        'positive': 'Resposta foi clara e útil',
+        'negative': 'Resposta não foi útil ou estava incorreta',
+        'neutral': 'Resposta foi adequada mas poderia ser melhor'
+      };
+      return reasons[type] || 'Feedback do usuário';
+    }
+
+    function showWelcome() {
+      console.log('showWelcome executada - mensagem já está visível no HTML');
+      // A mensagem de boas-vindas já está visível no HTML
+      // Não precisamos fazer nada aqui
+    }
+
+    // Função para inicializar a página
+    function initializePage() {
+      console.log('Iniciando initializePage...');
+      
+      // Primeiro, inicializar os elementos
+      initializeElements();
+      
+      // Configurar event listeners
+      setupEventListeners();
+      
+      
+      // Aguardar um pouco mais para garantir que o DOM esteja completamente carregado
+      setTimeout(() => {
+        console.log('Chamando showWelcome...');
+        showWelcome();
+      }, 500);
+      
+      setTimeout(() => {
+        const actions = document.querySelectorAll('.quick-action');
+        actions.forEach((action, index) => {
+          setTimeout(() => {
+            action.style.opacity = '0';
+            action.style.transform = 'translateY(20px)';
+            action.style.transition = 'all 0.3s ease';
+            
+            setTimeout(() => {
+              action.style.opacity = '1';
+              action.style.transform = 'translateY(0)';
+            }, 50);
+          }, index * 100);
+        });
+      }, 1500);
+    }
+
+    // Múltiplos eventos para garantir que a inicialização aconteça
+    document.addEventListener('DOMContentLoaded', initializePage);
+    window.addEventListener('load', initializePage);
+    
+    // Fallback adicional
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializePage);
+    } else {
+      initializePage();
+    }
+    
+    // Função de teste para debug
+    function testWelcome() {
+      console.log('Teste manual da função de boas-vindas');
+      initializeElements();
+      showWelcome();
+    }
+    
+    // Disponibilizar função globalmente para teste
+    window.testWelcome = testWelcome;
+  </script>
+{% endblock %}

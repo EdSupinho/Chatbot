@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% block title %}Login Administrador - UCM{% endblock %}
+
+{% block head_extra %}
+<style>
+  .login-container {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 30%, #0ea5e9 70%, #06b6d4 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    z-index: 1;
+  }
+  
+  .login-container > * {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .login-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+    border-radius: 24px;
+    box-shadow: 0 16px 48px rgba(37, 99, 235, 0.3), 0 8px 24px rgba(14, 165, 233, 0.2);
+    padding: 2rem;
+    width: 100%;
+    max-width: 400px;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    color: #1e293b;
+  }
+  
+  .login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+    z-index: 1;
+  }
+  
+  .login-card > * {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .login-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 8px 32px rgba(37, 99, 235, 0.4);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .login-icon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: all 0.3s ease;
+  }
+  
+  .login-icon:hover::before {
+    left: 100%;
+  }
+  
+  .login-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .login-subtitle {
+    color: #64748b;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  
+  .form-floating {
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-floating .form-control {
+    height: 3.5rem;
+    padding: 1rem 0.75rem;
+    border-radius: 16px;
+    border: 2px solid rgba(37, 99, 235, 0.3);
+    background: rgba(255, 255, 255, 0.9);
+    transition: var(--transition-normal);
+    font-weight: 500;
+    color: #1e293b;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1);
+  }
+  
+  .form-floating .form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2), 0 8px 24px rgba(37, 99, 235, 0.15);
+    background: rgba(255, 255, 255, 0.95);
+  }
+  
+  .form-floating label {
+    color: #64748b;
+    font-weight: 600;
+  }
+  
+  .login-btn {
+    width: 100%;
+    height: 3rem;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    border: 2px solid rgba(37, 99, 235, 0.3);
+    border-radius: 16px;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  }
+  
+  .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.5);
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  }
+  
+  .login-btn:active {
+    transform: translateY(0);
+  }
+  
+  .login-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: var(--transition-normal);
+  }
+  
+  .login-btn:hover::before {
+    left: 100%;
+  }
+  
+  .back-link {
+    text-align: center;
+    margin-top: 2rem;
+  }
+  
+  .back-link a {
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-normal);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(37, 99, 235, 0.1);
+    border: 1px solid rgba(37, 99, 235, 0.2);
+  }
+  
+  .back-link a:hover {
+    color: #2563eb;
+    transform: translateX(-4px);
+    background: rgba(37, 99, 235, 0.2);
+    border-color: rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  }
+  
+  @media (max-width: 768px) {
+    .login-card {
+      padding: 2rem;
+      margin: 1rem;
+    }
+    
+    .login-icon {
+      width: 60px;
+      height: 60px;
+      font-size: 1.5rem;
+    }
+    
+    .login-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-icon">
+        <i class="fas fa-shield-alt"></i>
+      </div>
+      <h1 class="login-title">Área Administrativa</h1>
+      <p class="login-subtitle">Faça login para acessar o painel de controle</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'danger' if category!='success' else 'success' }} alert-dismissible fade show" role="alert">
+            <i class="fas fa-{{ 'exclamation-circle' if category!='success' else 'check-circle' }} me-2"></i>
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('admin_login') }}" id="loginForm">
+      {{ form.hidden_tag() }}
+      
+      <div class="form-floating">
+        {{ form.email(class="form-control", placeholder="seuemail@ucm.ac.mz", id="email") }}
+        <label for="email">
+          <i class="fas fa-envelope me-2"></i>
+          Email
+        </label>
+      </div>
+      
+      <div class="form-floating">
+        {{ form.senha(class="form-control", placeholder="••••••••", id="senha") }}
+        <label for="senha">
+          <i class="fas fa-lock me-2"></i>
+          Senha
+        </label>
+      </div>
+      
+      {{ form.submit(class="login-btn", id="submitBtn") }}
+    </form>
+    
+    <div class="back-link">
+      <a href="/">
+        <i class="fas fa-arrow-left"></i>
+        Voltar ao Portal
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('loginForm');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    form.addEventListener('submit', function(e) {
+      showLoading(submitBtn);
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Entrando...';
+    });
+    
+    // Add focus effects
+    const inputs = form.querySelectorAll('.form-control');
+    inputs.forEach(input => {
+      input.addEventListener('focus', function() {
+        this.parentElement.style.transform = 'scale(1.02)';
+      });
+      
+      input.addEventListener('blur', function() {
+        this.parentElement.style.transform = 'scale(1)';
+      });
+    });
+  });
+</script>
+{% endblock %}
